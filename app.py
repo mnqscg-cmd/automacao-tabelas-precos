@@ -32,7 +32,11 @@ st.markdown("""
   /* Cabeçalho */
   h1 { color: #f7f8f8 !important; font-size: 1.9rem !important; font-weight: 600 !important; }
   h2 { color: #f7f8f8 !important; font-size: 1.3rem !important; font-weight: 500 !important; }
-  p, li, label { color: #8a8f98 !important; }
+
+  /* Texto de conteúdo — só onde não é botão */
+  .stMarkdown p, .stText p, section[data-testid="stSidebar"] p,
+  [data-testid="stVerticalBlock"] > div > div > div > p
+    { color: #8a8f98; }
 
   /* Cards de métrica */
   [data-testid="metric-container"] {
@@ -92,6 +96,20 @@ st.markdown("""
     border-radius: 6px !important;
   }
 </style>
+<script>
+  // Injeta regra de alto specificity após o Streamlit carregar
+  (function fixButtonText() {
+    const style = document.createElement("style");
+    style.textContent = `
+      button p, button span, button div { color: white !important; }
+      .stButton button[kind="primary"] p { color: white !important; }
+      .stDownloadButton button p { color: #d0d6e0 !important; }
+    `;
+    document.head.appendChild(style);
+    // Re-injeta após re-renders do Streamlit
+    setTimeout(fixButtonText, 1500);
+  })();
+</script>
 """, unsafe_allow_html=True)
 
 
