@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Novo Ambiente — Case: Automação de Tabelas de Preços</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #08090a;
+  --panel:    #0f1011;
+  --surface:  #191a1b;
+  --surface2: #28282c;
+  --text:     #f7f8f8;
+  --text2:    #d0d6e0;
+  --text3:    #8a8f98;
+  --text4:    #62666d;
+  --accent:   #5e6ad2;
+  --accent2:  #7170ff;
+  --accent3:  #828fff;
+  --green:    #27a644;
+  --border:   rgba(255,255,255,0.08);
+  --border2:  rgba(255,255,255,0.05);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Inter',system-ui,sans-serif;font-feature-settings:'cv01','ss03';background:#111218;color:var(--text);}
+
+.slide{width:100vw;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:72px 96px;page-break-after:always;position:relative;overflow:hidden;}
+.slide-cover{background:var(--bg);}
+.slide-dark {background:var(--bg);}
+.slide-panel{background:var(--panel);}
+.slide::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;}
+
+.overline{font-size:11px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:var(--text4);margin-bottom:16px;}
+.overline-accent{color:var(--accent2);}
+h1.display{font-size:56px;font-weight:500;line-height:1.0;letter-spacing:-1.232px;color:var(--text);max-width:820px;text-align:center;}
+h2.section-title{font-size:36px;font-weight:500;line-height:1.1;letter-spacing:-.792px;color:var(--text);margin-bottom:10px;}
+.lead{font-size:17px;font-weight:400;line-height:1.65;color:var(--text3);max-width:680px;}
+.lead-center{text-align:center;}
+
+.max{max-width:940px;width:100%;}
+.row{display:flex;gap:20px;width:100%;}
+.col{flex:1;}
+.center{text-align:center;display:flex;flex-direction:column;align-items:center;}
+
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:9999px;font-size:11px;font-weight:500;letter-spacing:.3px;border:1px solid var(--surface2);color:var(--text2);background:transparent;margin-bottom:20px;}
+.pill-dot{width:6px;height:6px;border-radius:50%;background:var(--green);}
+
+.card{background:rgba(255,255,255,.025);border:1px solid var(--border);border-radius:10px;padding:24px 28px;position:relative;}
+.card-accent-top::before{content:'';position:absolute;top:0;left:20px;right:20px;height:1px;background:linear-gradient(90deg,transparent,var(--accent2),transparent);}
+.card-label{font-size:11px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:var(--accent2);margin-bottom:8px;}
+.card h3{font-size:17px;font-weight:600;color:var(--text);margin-bottom:8px;letter-spacing:-.2px;}
+.card p{font-size:14px;line-height:1.6;color:var(--text3);}
+
+table{width:100%;border-collapse:collapse;font-size:13.5px;}
+thead th{background:rgba(255,255,255,.04);color:var(--text2);font-weight:500;padding:10px 16px;text-align:left;border-bottom:1px solid var(--border);font-size:12px;letter-spacing:.5px;text-transform:uppercase;}
+tbody td{padding:10px 16px;border-bottom:1px solid var(--border2);color:var(--text3);}
+tbody tr:last-child td{border-bottom:none;}
+tbody td:first-child{color:var(--text2);font-weight:500;}
+
+.steps{display:flex;flex-direction:column;gap:2px;width:100%;}
+.step{display:flex;align-items:stretch;gap:0;}
+.step-num{width:40px;min-width:40px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--text4);font-family:'JetBrains Mono',monospace;background:rgba(255,255,255,.025);border:1px solid var(--border);border-right:none;border-radius:8px 0 0 8px;}
+.step-body{flex:1;padding:14px 20px;background:rgba(255,255,255,.02);border:1px solid var(--border);border-radius:0 8px 8px 0;margin-bottom:2px;display:flex;align-items:baseline;gap:12px;}
+.step-body strong{font-size:14px;font-weight:500;color:var(--text);}
+.step-body p{font-size:13px;color:var(--text3);line-height:1.5;flex:1;}
+
+.tag-ia   {background:rgba(49,196,141,.1);color:#31c48d;border:1px solid rgba(49,196,141,.2);padding:2px 8px;border-radius:4px;font-size:10px;font-weight:500;letter-spacing:.5px;white-space:nowrap;}
+.tag-auto {background:rgba(113,112,255,.1);color:var(--accent2);border:1px solid rgba(113,112,255,.2);padding:2px 8px;border-radius:4px;font-size:10px;font-weight:500;white-space:nowrap;}
+.tag-human{background:rgba(251,146,60,.1);color:#fb923c;border:1px solid rgba(251,146,60,.2);padding:2px 8px;border-radius:4px;font-size:10px;font-weight:500;white-space:nowrap;}
+
+.highlight{background:rgba(113,112,255,.06);border:1px solid rgba(113,112,255,.2);border-radius:8px;padding:16px 20px;font-size:14px;color:var(--text2);line-height:1.6;margin-top:20px;}
+.highlight code{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--accent3);background:rgba(255,255,255,.05);padding:1px 6px;border-radius:3px;}
+
+.stats{display:flex;gap:16px;}
+.stat-card{flex:1;text-align:center;background:rgba(255,255,255,.025);border:1px solid var(--border);border-radius:10px;padding:24px 16px;}
+.stat-num{font-size:44px;font-weight:500;letter-spacing:-1.5px;color:var(--text);line-height:1;}
+.stat-unit{font-size:14px;color:var(--accent2);font-weight:500;display:block;margin-top:2px;}
+.stat-label{font-size:12px;color:var(--text4);margin-top:8px;line-height:1.4;}
+
+.split-left{flex:1;border-right:1px solid var(--border);padding-right:32px;}
+.split-right{flex:1;padding-left:32px;}
+.split-title{font-size:12px;font-weight:500;letter-spacing:1px;text-transform:uppercase;margin-bottom:16px;}
+.split-left .split-title{color:var(--accent2);}
+.split-right .split-title{color:#fb923c;}
+ul.check-list{list-style:none;}
+ul.check-list li{padding:8px 0;border-bottom:1px solid var(--border2);font-size:13.5px;color:var(--text3);line-height:1.4;display:flex;align-items:flex-start;gap:8px;}
+ul.check-list li:last-child{border-bottom:none;}
+ul.check-list li::before{content:'•';color:var(--text4);flex-shrink:0;}
+
+.timeline{display:flex;flex-direction:column;gap:2px;width:100%;}
+.tl-item{display:flex;gap:0;align-items:stretch;}
+.tl-label{width:80px;min-width:80px;font-size:11px;font-weight:500;font-family:'JetBrains Mono',monospace;color:var(--accent2);display:flex;align-items:center;justify-content:flex-end;padding-right:16px;}
+.tl-line{width:1px;background:var(--border);flex-shrink:0;position:relative;}
+.tl-line::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--accent2);border:1px solid var(--bg);position:absolute;left:-3px;top:50%;transform:translateY(-50%);}
+.tl-body{flex:1;padding:14px 0 14px 20px;border-bottom:1px solid var(--border2);}
+.tl-body strong{font-size:14px;font-weight:500;color:var(--text);display:block;margin-bottom:4px;}
+.tl-body p{font-size:13px;color:var(--text3);line-height:1.5;}
+
+.alert{background:rgba(251,146,60,.07);border:1px solid rgba(251,146,60,.25);border-radius:8px;padding:16px 20px;font-size:14px;color:var(--text2);line-height:1.6;margin-top:20px;}
+
+.slide-footer{position:absolute;bottom:24px;left:96px;right:96px;display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--text4);border-top:1px solid var(--border2);padding-top:12px;font-family:'JetBrains Mono',monospace;}
+
+a{color:var(--accent2);text-decoration:none;border-bottom:1px solid rgba(113,112,255,.35);padding-bottom:1px;}
+a:hover{color:var(--accent3);}
+
+@media print{.slide{page-break-after:always;min-height:100vh;}}
+</style>
+</head>
+<body>
+
+<!-- SLIDE 1 — CAPA -->
+<div class="slide slide-cover center">
+  <div class="pill"><span class="pill-dot"></span>Case Prático · Analista de IA e Automação de Processos</div>
+  <h1 class="display">Automação de Tabelas de Preços com IA</h1>
+  <p class="lead lead-center" style="margin-top:20px;">Discovery · Desenho da Solução · Protótipo Funcional</p>
+  <div style="margin-top:56px;color:var(--text4);font-size:13px;font-family:'JetBrains Mono',monospace;">Novo Ambiente · Dezembro 2026</div>
+  <div class="slide-footer"><span>Novo Ambiente</span><span>1 / 10</span></div>
+</div>
+
+<!-- SLIDE 2 — O PROBLEMA -->
+<div class="slide slide-panel">
+  <div class="max">
+    <div class="overline overline-accent">O Problema</div>
+    <h2 class="section-title">Todo mês: PDFs chegam, alguém digita</h2>
+    <p class="lead" style="margin-bottom:36px;">Cada fornecedor envia a tabela em um formato diferente. O processo atual é 100% manual — e cresce junto com o volume.</p>
+    <div class="row">
+      <div class="card card-accent-top col">
+        <div class="card-label" style="color:#fb7185;">Risco</div>
+        <h3>Erro humano silencioso</h3>
+        <p>Um preço digitado errado entra no sistema sem aviso. Afeta pedidos, margens e confiança dos dados.</p>
+      </div>
+      <div class="card card-accent-top col">
+        <div class="card-label" style="color:#fb923c;">Custo</div>
+        <h3>Horas de baixo valor</h3>
+        <p>Tempo gasto em transcrição manual poderia ser usado em análise, negociação e decisões estratégicas.</p>
+      </div>
+      <div class="card card-accent-top col">
+        <div class="card-label">Escala</div>
+        <h3>Cresce com o volume</h3>
+        <p>Mais fornecedores, mais frequência de atualização — o gargalo e o risco aumentam proporcionalmente.</p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>Novo Ambiente · Case IA &amp; Automação</span><span>2 / 10</span></div>
+</div>
+
+<!-- SLIDE 3 — DISCOVERY: QUEM ENTREVISTAR -->
+<div class="slide slide-dark">
+  <div class="max">
+    <div class="overline overline-accent">Discovery — Fase 1</div>
+    <h2 class="section-title">Quem entrevistar e por quê</h2>
+    <p class="lead" style="margin-bottom:28px;">Antes de automatizar, preciso entender o processo real — não o do fluxograma.</p>
+    <table>
+      <thead><tr><th>Perfil</th><th>Por que entrevistar</th><th>Pergunta-chave</th></tr></thead>
+      <tbody>
+        <tr><td>Analista que executa</td><td>Conhece os casos difíceis e os atalhos reais</td><td>"Qual fornecedor é mais difícil? O que mais teme errar?"</td></tr>
+        <tr><td>Gestor de compras</td><td>Define o que é crítico: qual erro tem impacto real</td><td>"Qual prazo aceitável? O que não pode falhar?"</td></tr>
+        <tr><td>TI / Sistemas</td><td>Define o destino: formato aceito, quem escreve no sistema</td><td>"Existe API? Importação por arquivo? Restrições de acesso?"</td></tr>
+        <tr><td>Fornecedor (amostra)</td><td>Abertura para padronizar o formato de envio</td><td>"Aceitariam enviar em Excel estruturado?"</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="slide-footer"><span>Novo Ambiente · Case IA &amp; Automação</span><span>3 / 10</span></div>
+</div>
+
+<!-- SLIDE 4 — DISCOVERY: O QUE MEDIR -->
+<div class="slide slide-panel">
+  <div class="max">
+    <div class="overline overline-accent">Discovery — Fase 2</div>
+    <h2 class="section-title">O que medir antes de automatizar</h2>
+    <p class="lead" style="margin-bottom:36px;">Sem baseline real, não há como medir o sucesso depois.</p>
+    <div class="stats">
+      <div class="stat-card"><div class="stat-num">?</div><span class="stat-unit">tabelas/mês</span><div class="stat-label">Volume total por ciclo</div></div>
+      <div class="stat-card"><div class="stat-num">?</div><span class="stat-unit">h/tabela</span><div class="stat-label">Tempo médio de processamento</div></div>
+      <div class="stat-card"><div class="stat-num">?</div><span class="stat-unit">% erro</span><div class="stat-label">Taxa de retrabalho registrada</div></div>
+      <div class="stat-card"><div class="stat-num">?</div><span class="stat-unit">dias lag</span><div class="stat-label">PDF recebido → preço no sistema</div></div>
+      <div class="stat-card"><div class="stat-num">?</div><span class="stat-unit">layouts</span><div class="stat-label">Formatos distintos de fornecedores</div></div>
+    </div>
+    <div class="highlight">O discovery substitui os <code>?</code> por números reais. Eles viram os KPIs que mediremos depois da automação — a prova objetiva de que funcionou.</div>
+  </div>
+  <div class="slide-footer"><span>Novo Ambiente · Case IA &amp; Automação</span><span>4 / 10</span></div>
+</div>
+
+<!-- SLIDE 5 — DESENHO DA SOLUÇÃO -->
+<div class="slide slide-dark">
+  <div class="max">
+    <div class="overline overline-accent">Desenho da Solução</div>
+    <h2 class="section-title">Pipeline completo: de PDF a preço no sistema</h2>
+    <p class="lead" style="margin-bottom:28px;">A IA faz o trabalho pesado. O humano entra só onde o risco justifica.</p>
+    <div class="steps">
+      <div class="step"><div class="step-num">01</div><div class="step-body"><strong>Recebimento</strong><p>Monitor detecta novo PDF no e-mail ou pasta de rede e dispara o pipeline.</p><span class="tag-auto">AUTO</span></div></div>
+      <div class="step"><div class="step-num">02</div><div class="step-body"><strong>Extração de texto</strong><p>pdfplumber para PDFs nativos. Tesseract OCR para PDFs digitalizados (imagem).</p><span class="tag-ia">IA</span></div></div>
+      <div class="step"><div class="step-num">03</div><div class="step-body"><strong>Parsing semântico</strong><p>LLM lê o texto bruto e devolve JSON: código, produto, variação, preço. Detecta errata e promoções com prazo.</p><span class="tag-ia">IA</span></div></div>
+      <div class="step"><div class="step-num">04</div><div class="step-body"><strong>Validação por regras</strong><p>Checagens de consistência: preços crescentes entre grades, variação vs. tabela anterior, campos obrigatórios. Itens OK → publicação. Falha → fila humana.</p><span class="tag-auto">AUTO</span></div></div>
+      <div class="step"><div class="step-num">05</div><div class="step-body"><strong>Revisão humana — somente exceções</strong><p>Interface mostra apenas itens sinalizados com contexto. Meta: &lt; 10% dos itens precisam de revisão.</p><span class="tag-human">HUMANO</span></div></div>
+      <div class="step"><div class="step-num">06</div><div class="step-body"><strong>Publicação no sistema</strong><p>Integração com ERP/compras via API ou importação. Log de auditoria com data, fonte e aprovação.</p><span class="tag-auto">AUTO</span></div></div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>Novo Ambiente · Case IA &amp; Automação</span><span>5 / 10</span></div>
+</div>
+
+<!-- SLIDE 6 — IA vs HUMANO -->
+<div class="slide slide-panel">
+  <div class="max">
+    <div class="overline overline-accent">Decisão de Design</div>
+    <h2 class="section-title">IA não substitui o humano — especializa seu trabalho</h2>
+    <p class="lead" style="margin-bottom:32px;">A automação elimina o trabalho mecânico e deixa o humano focado no que realmente exige julgamento.</p>
+    <div class="row">
+      <div class="split-left">
+        <div class="split-title">IA faz sozinha (≥ 90% dos itens)</div>
+        <ul class="check-list">
+          <li>Ler o PDF e identificar tabelas</li>
+          <li>Extrair código, produto, variação, preço</li>
+          <li>Detectar errata e correções declaradas</li>
+          <li>Validar consistência interna dos dados</li>
+          <li>Gerar planilha estruturada</li>
+          <li>Publicar itens aprovados no sistema</li>
+        </ul>
+      </div>
+      <div class="split-right">
+        <div class="split-title" style="color:#fb923c;">Humano decide (≤ 10% dos itens)</div>
+        <ul class="check-list">
+          <li>Preço com variação anormal (ex: &gt; 30%)</li>
+          <li>Layout desconhecido que a IA não mapeou</li>
+          <li>PDF ilegível / OCR de baixa confiança</li>
+          <li>Item novo sem código histórico</li>
+          <li>Errata que contradiz o valor da tabela</li>
+          <li>Decisões comerciais sobre promoções</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>Novo Ambiente · Case IA &amp; Automação</span><span>6 / 10</span></div>
+</div>
+
+<!-- SLIDE 7 — PROTÓTIPO -->
+<div class="slide slide-dark">
+  <div class="max">
+    <div class="overline overline-accent">Protótipo</div>
+    <h2 class="section-title">O que o protótipo faz — e o que ele já detectou</h2>
+    <p class="lead" style="margin-bottom:32px;">Script Python que lê o PDF da Oficina Modelo Móveis e gera planilha estruturada. Sem IA externa — só pdfplumber + regras — para demonstrar o núcleo da lógica.</p>
+    <div class="row">
+      <div class="card col" style="border-color:rgba(49,196,141,.2);">
+        <div class="card-label" style="color:#31c48d;">Resultado</div>
+        <h3>29 itens extraídos</h3>
+        <p>15 estofados com Grades 1–4 + Couro. 14 móveis (mesas, cadeiras, aparadores). 3 abas na planilha.</p>
+      </div>
+      <div class="card col" style="border-color:rgba(251,146,60,.2);">
+        <div class="card-label" style="color:#fb923c;">Validação detectou</div>
+        <h3>1 erro no próprio PDF</h3>
+        <p>JAT-02 Grade 2: "1.389,00" incompatível com Grade 1 de R$ 12.950,00. Provável erro do fornecedor. Sinalizado na planilha.</p>
+      </div>
+      <div class="card col">
+        <div class="card-label">Errata incorporada</div>
+        <h3>Correção automática</h3>
+        <p>CAM-01 Couro corrigido de R$ 7.490 → R$ 7.940 conforme seção "Correções desta edição" do PDF.</p>
+      </div>
+    </div>
+    <div class="highlight"><code>python prototipo.py tabela_precos.pdf tabela_precos_extraida.xlsx</code> — executa em segundos, sem configuração de API</div>
+  </div>
+  <div class="slide-footer"><span>Novo Ambiente · Case IA &amp; Automação</span><span>7 / 10</span></div>
+</div>
+
+<!-- SLIDE 8 — STACK -->
+<div class="slide slide-panel">
+  <div class="max">
+    <div class="overline overline-accent">Ferramentas</div>
+    <h2 class="section-title">Stack escolhida e por quê</h2>
+    <p class="lead" style="margin-bottom:28px;">Priorizei ferramentas abertas, sem custo fixo para o protótipo, com caminho claro para produção.</p>
+    <table>
+      <thead><tr><th>Ferramenta</th><th>Uso no protótipo</th><th>Caminho para produção</th></tr></thead>
+      <tbody>
+        <tr><td>pdfplumber</td><td>Extração de texto e tabelas de PDF nativo</td><td>+ Tesseract para PDFs digitalizados</td></tr>
+        <tr><td>Python + regex</td><td>Parsing por regras, validação de consistência</td><td>+ LLM API para layouts desconhecidos</td></tr>
+        <tr><td>openpyxl</td><td>Planilha .xlsx formatada com 3 abas</td><td>Pode ser CSV ou POST direto na API do ERP</td></tr>
+        <tr><td>Claude / GPT-4o</td><td>Parsing semântico de layouts irregulares</td><td>Configurável por custo e privacidade (LGPD)</td></tr>
+        <tr><td>n8n / Zapier</td><td>Orquestração do pipeline</td><td>Airflow para volume alto</td></tr>
+      </tbody>
+    </table>
+    <div class="alert"><strong style="color:#fb923c;">LGPD / Segurança:</strong> dados de preços não são dados pessoais, mas o pipeline prevê mascaramento do CNPJ do fornecedor antes de enviar ao LLM externo, e log de auditoria de todas as alterações com responsável e timestamp.</div>
+  </div>
+  <div class="slide-footer"><span>Novo Ambiente · Case IA &amp; Automação</span><span>8 / 10</span></div>
+</div>
+
+<!-- SLIDE 9 — PRÓXIMOS PASSOS -->
+<div class="slide slide-dark">
+  <div class="max">
+    <div class="overline overline-accent">Próximos Passos</div>
+    <h2 class="section-title">Da prova de conceito à produção</h2>
+    <p class="lead" style="margin-bottom:32px;">O protótipo valida que a extração funciona. Estes são os passos para ir a produção com confiança.</p>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-label">Sem. 1</div><div class="tl-line"></div><div class="tl-body"><strong>Discovery</strong><p>Entrevistar stakeholders, coletar amostra real de PDFs, mapear o sistema de destino e definir KPIs de baseline.</p></div></div>
+      <div class="tl-item"><div class="tl-label">Sem. 2</div><div class="tl-line"></div><div class="tl-body"><strong>Expandir o protótipo</strong><p>Testar em todos os formatos reais coletados. Adicionar LLM para layouts desconhecidos. Definir critérios de fila humana.</p></div></div>
+      <div class="tl-item"><div class="tl-label">Sem. 3</div><div class="tl-line"></div><div class="tl-body"><strong>Interface de revisão humana</strong><p>UI simples (Streamlit ou planilha compartilhada) para aprovar / corrigir exceções. Medir taxa real de revisão.</p></div></div>
+      <div class="tl-item"><div class="tl-label">Sem. 4</div><div class="tl-line"></div><div class="tl-body"><strong>Integração e piloto</strong><p>Conectar ao sistema de destino. Rodar em paralelo com o processo manual por 2–4 semanas antes de substituir.</p></div></div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>Novo Ambiente · Case IA &amp; Automação</span><span>9 / 10</span></div>
+</div>
+
+<!-- SLIDE 10 — ENCERRAMENTO -->
+<div class="slide slide-cover center">
+  <div class="pill"><span class="pill-dot"></span>Resumo</div>
+  <h1 class="display">Menos digitação.<br>Mais confiança nos dados.</h1>
+  <p class="lead lead-center" style="margin-top:20px;">A automação elimina o trabalho mecânico. O humano cuida das exceções. O resultado é um processo mais rápido, rastreável e com menos risco.</p>
+  <div style="margin-top:56px;display:flex;gap:32px;flex-wrap:wrap;justify-content:center;">
+    <a href="file:///Users/mcosta/.hermes/cache/scratch/novo_ambiente_case/prototipo.py">📄 prototipo.py</a>
+    <a href="file:///Users/mcosta/.hermes/cache/scratch/novo_ambiente_case/tabela_precos_extraida.xlsx">📊 tabela_precos_extraida.xlsx</a>
+    <a href="file:///Users/mcosta/.hermes/cache/scratch/novo_ambiente_case/diagrama-arquitetura.html">🗺 diagrama-arquitetura.html</a>
+    <a href="file:///Users/mcosta/.hermes/cache/scratch/novo_ambiente_case/discovery.md">🔍 discovery.md</a>
+    <a href="file:///Users/mcosta/.hermes/cache/scratch/novo_ambiente_case/README.md">📘 README.md</a>
+  </div>
+  <div class="slide-footer"><span>Novo Ambiente · Case IA &amp; Automação</span><span>10 / 10</span></div>
+</div>
+
+</body>
+</html>

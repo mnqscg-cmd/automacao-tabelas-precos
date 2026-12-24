@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arquitetura — Automação de Tabelas de Preços</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'JetBrains Mono', monospace;
+      background: #020617;
+      min-height: 100vh;
+      padding: 2rem;
+      color: white;
+    }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .header { margin-bottom: 2rem; }
+    .header-row { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.5rem; }
+    .pulse-dot {
+      width: 12px; height: 12px;
+      background: #34d399; border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+    h1 { font-size: 1.4rem; font-weight: 700; letter-spacing: -0.025em; }
+    .subtitle { color: #94a3b8; font-size: 0.8rem; margin-left: 1.75rem; }
+    .diagram-container {
+      background: rgba(15,23,42,.5);
+      border-radius: 1rem;
+      border: 1px solid #1e293b;
+      padding: 1.5rem;
+      overflow-x: auto;
+    }
+    svg { width: 100%; min-width: 960px; display: block; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .card {
+      background: rgba(15,23,42,.5);
+      border-radius: .75rem;
+      border: 1px solid #1e293b;
+      padding: 1.25rem;
+    }
+    .card-header { display: flex; align-items: center; gap: .5rem; margin-bottom: .75rem; }
+    .card-dot { width: 8px; height: 8px; border-radius: 50%; }
+    .card-dot.cyan   { background: #22d3ee; }
+    .card-dot.emerald{ background: #34d399; }
+    .card-dot.violet { background: #a78bfa; }
+    .card-dot.amber  { background: #fbbf24; }
+    .card-dot.rose   { background: #fb7185; }
+    .card h3 { font-size: .875rem; font-weight: 600; }
+    .card ul { list-style: none; color: #94a3b8; font-size: .75rem; }
+    .card li { margin-bottom: .375rem; }
+    .footer { text-align: center; margin-top: 1.5rem; color: #475569; font-size: .75rem; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div class="header-row">
+      <div class="pulse-dot"></div>
+      <h1>Arquitetura — Automação de Tabelas de Preços</h1>
+    </div>
+    <p class="subtitle">Pipeline: PDF do fornecedor → extração por IA → validação → sistema de compras</p>
+  </div>
+
+  <div class="diagram-container">
+    <svg viewBox="0 0 1000 560">
+      <defs>
+        <marker id="arr" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+          <polygon points="0 0,10 3.5,0 7" fill="#64748b"/>
+        </marker>
+        <marker id="arr-green" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+          <polygon points="0 0,10 3.5,0 7" fill="#34d399"/>
+        </marker>
+        <marker id="arr-yellow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+          <polygon points="0 0,10 3.5,0 7" fill="#fbbf24"/>
+        </marker>
+        <marker id="arr-violet" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+          <polygon points="0 0,10 3.5,0 7" fill="#a78bfa"/>
+        </marker>
+        <marker id="arr-rose" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+          <polygon points="0 0,10 3.5,0 7" fill="#fb7185"/>
+        </marker>
+        <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+          <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="0.5"/>
+        </pattern>
+      </defs>
+
+      <!-- Background -->
+      <rect width="100%" height="100%" fill="url(#grid)"/>
+
+      <!-- ── BOUNDARY: Pipeline de IA ── -->
+      <rect x="200" y="20" width="590" height="340" rx="12"
+            fill="rgba(6,78,59,.05)" stroke="#34d399" stroke-width="1" stroke-dasharray="8,4"/>
+      <text x="214" y="38" fill="#34d399" font-size="9" font-weight="600" font-family="JetBrains Mono, monospace">Pipeline Automatizado</text>
+
+      <!-- ── BOUNDARY: Revisão Humana ── -->
+      <rect x="200" y="380" width="590" height="120" rx="12"
+            fill="rgba(136,19,55,.05)" stroke="#fb7185" stroke-width="1" stroke-dasharray="6,4"/>
+      <text x="214" y="397" fill="#fb7185" font-size="9" font-weight="600" font-family="JetBrains Mono, monospace">Zona Humana — somente exceções</text>
+
+      <!-- ══ COLUNA 0: Entrada ══ -->
+      <!-- E-mail / Drive -->
+      <rect x="20" y="200" width="140" height="55" rx="6"
+            fill="rgba(30,41,59,.5)" stroke="#94a3b8" stroke-width="1.5"/>
+      <!-- mask -->
+      <rect x="21" y="201" width="138" height="53" rx="5" fill="#0f172a" opacity=".6"/>
+      <rect x="20" y="200" width="140" height="55" rx="6"
+            fill="rgba(30,41,59,.4)" stroke="#94a3b8" stroke-width="1.5"/>
+      <text x="90" y="221" fill="white" font-size="11" font-weight="600" text-anchor="middle" font-family="JetBrains Mono, monospace">Fornecedor</text>
+      <text x="90" y="237" fill="#94a3b8" font-size="8" text-anchor="middle" font-family="JetBrains Mono, monospace">E-mail / Drive</text>
+      <text x="90" y="248" fill="#94a3b8" font-size="8" text-anchor="middle" font-family="JetBrains Mono, monospace">Pasta de rede</text>
+
+      <!-- ══ COLUNA 1: Monitor ══ -->
+      <rect x="210" y="195" width="110" height="65" rx="6"
+            fill="rgba(120,53,15,.3)" stroke="#fbbf24" stroke-width="1.5"/>
+      <rect x="211" y="196" width="108" height="63" rx="5" fill="#0f172a" opacity=".6"/>
+      <rect x="210" y="195" width="110" height="65" rx="6"
+            fill="rgba(120,53,15,.25)" stroke="#fbbf24" stroke-width="1.5"/>
+      <text x="265" y="216" fill="white" font-size="10" font-weight="600" text-anchor="middle" font-family="JetBrains Mono, monospace">Monitor</text>
+      <text x="265" y="230" fill="#94a3b8" font-size="8" text-anchor="middle" font-family="JetBrains Mono, monospace">n8n / cron</text>
+      <text x="265" y="244" fill="#fbbf24" font-size="7" text-anchor="middle" font-family="JetBrains Mono, monospace">AUTO</text>
+
+      <!-- ══ COLUNA 2: Extração ══ -->
+      <rect x="360" y="150" width="120" height="65" rx="6"
+            fill="rgba(6,78,59,.4)" stroke="#34d399" stroke-width="1.5"/>
+      <rect x="361" y="151" width="118" height="63" rx="5" fill="#0f172a" opacity=".6"/>
+      <rect x="360" y="150" width="120" height="65" rx="6"
+            fill="rgba(6,78,59,.35)" stroke="#34d399" stroke-width="1.5"/>
+      <text x="420" y="172" fill="white" font-size="10" font-weight="600" text-anchor="middle" font-family="JetBrains Mono, monospace">Extração</text>
+      <text x="420" y="186" fill="#94a3b8" font-size="8" text-anchor="middle" font-family="JetBrains Mono, monospace">pdfplumber</text>
+      <text x="420" y="199" fill="#94a3b8" font-size="8" text-anchor="middle" font-family="JetBrains Mono, monospace">Tesseract OCR</text>
+      <text x="420" y="209" fill="#34d399" font-size="7" text-anchor="middle" font-family="JetBrains Mono, monospace">IA</text>
+
+      <!-- ══ COLUNA 2b: Parsing ══ -->
+      <rect x="360" y="250" width="120" height="65" rx="6"
+            fill="rgba(6,78,59,.4)" stroke="#34d399" stroke-width="1.5"/>
+      <rect x="361" y="251" width="118" height="63" rx="5" fill="#0f172a" opacity=".6"/>
+      <rect x="360" y="250" width="120" height="65" rx="6"
+            fill="rgba(6,78,59,.35)" stroke="#34d399" stroke-width="1.5"/>
+      <text x="420" y="272" fill="white" font-size="10" font-weight="600" text-anchor="middle" font-family="JetBrains Mono, monospace">Parsing</text>
+      <text x="420" y="286" fill="#94a3b8" font-size="8" text-anchor="middle" font-family="JetBrains Mono, monospace">LLM (Claude /</text>
+      <text x="420" y="298" fill="#94a3b8" font-size="8" text-anchor="middle" font-family="JetBrains Mono, monospace">GPT-4o)</text>
+      <text x="420" y="309" fill="#34d399" font-size="7" text-anchor="middle" font-family="JetBrains Mono, monospace">IA</text>
+
+      <!-- ══ COLUNA 3: Validação ══ -->
+      <rect x="530" y="195" width="120" height="75" rx="6"
+            fill="rgba(120,53,15,.3)" stroke="#fbbf24" stroke-width="1.5"/>
+      <rect x="531" y="196" width="118" height="73" rx="5" fill="#0f172a" opacity=".6"/>
+      <rect x="530" y="195" width="120" height="75" rx="6"
+            fill="rgba(120,53,15,.25)" stroke="#fbbf24" stroke-width="1.5"/>
+      <text x="590" y="218" fill="white" font-size="10" font-weight="600" text-anchor="middle" font-family="JetBrains Mono, monospace">Validação</text>
+      <text x="590" y="232" fill="#94a3b8" font-size="8" text-anchor="middle" font-family="JetBrains Mono, monospace">Regras de negócio</text>
+      <text x="590" y="244" fill="#94a3b8" font-size="8" text-anchor="middle" font-family="JetBrains Mono, monospace">Consistência</text>
+      <text x="590" y="257" fill="#94a3b8" font-size="8" text-anchor="middle" font-family="JetBrains Mono, monospace">Score de confiança</text>
+      <text x="590" y="264" fill="#fbbf24" font-size="7" text-anchor="middle" font-family="JetBrains Mono, monospace">AUTO</text>
+
+      <!-- ══ SAÍDA OK: ERP ══ -->
+      <rect x="700" y="140" width="120" height="65" rx="6"
+            fill="rgba(76,29,149,.4)" stroke="#a78bfa" stroke-width="1.5"/>
+      <rect x="701" y="141" width="118" height="63" rx="5" fill="#0f172a" opacity=".6"/>
+      <rect x="700" y="140" width="120" height="65" rx="6"
+            fill="rgba(76,29,149,.35)" stroke="#a78bfa" stroke-width="1.5"/>
+      <text x="760" y="162" fill="white" font-size="10" font-weight="600" text-anchor="middle" font-family="JetBrains Mono, monospace">Sistema</text>
+      <text x="760" y="176" fill="#94a3b8" font-size="8" text-anchor="middle" font-family="JetBrains Mono, monospace">ERP / Compras</text>
+      <text x="760" y="189" fill="#94a3b8" font-size="8" text-anchor="middle" font-family="JetBrains Mono, monospace">API / Import</text>
+      <text x="760" y="199" fill="#a78bfa" font-size="7" text-anchor="middle" font-family="JetBrains Mono, monospace">≥ 90% dos itens</text>
+
+      <!-- ══ SAÍDA: Planilha ══ -->
+      <rect x="700" y="240" width="120" height="55" rx="6"
+            fill="rgba(30,41,59,.5)" stroke="#94a3b8" stroke-width="1.5"/>
+      <rect x="701" y="241" width="118" height="53" rx="5" fill="#0f172a" opacity=".6"/>
+      <rect x="700" y="240" width="120" height="55" rx="6"
+            fill="rgba(30,41,59,.4)" stroke="#94a3b8" stroke-width="1.5"/>
+      <text x="760" y="261" fill="white" font-size="10" font-weight="600" text-anchor="middle" font-family="JetBrains Mono, monospace">Planilha .xlsx</text>
+      <text x="760" y="275" fill="#94a3b8" font-size="8" text-anchor="middle" font-family="JetBrains Mono, monospace">+ Log auditoria</text>
+      <text x="760" y="288" fill="#94a3b8" font-size="8" text-anchor="middle" font-family="JetBrains Mono, monospace">openpyxl</text>
+
+      <!-- ══ ZONA HUMANA: Interface Revisão ══ -->
+      <rect x="360" y="405" width="130" height="65" rx="6"
+            fill="rgba(136,19,55,.3)" stroke="#fb7185" stroke-width="1.5"/>
+      <rect x="361" y="406" width="128" height="63" rx="5" fill="#0f172a" opacity=".6"/>
+      <rect x="360" y="405" width="130" height="65" rx="6"
+            fill="rgba(136,19,55,.25)" stroke="#fb7185" stroke-width="1.5"/>
+      <text x="425" y="427" fill="white" font-size="10" font-weight="600" text-anchor="middle" font-family="JetBrains Mono, monospace">Interface</text>
+      <text x="425" y="441" fill="#94a3b8" font-size="8" text-anchor="middle" font-family="JetBrains Mono, monospace">Revisão humana</text>
+      <text x="425" y="455" fill="#94a3b8" font-size="8" text-anchor="middle" font-family="JetBrains Mono, monospace">Exceções &lt; 10%</text>
+      <text x="425" y="463" fill="#fb7185" font-size="7" text-anchor="middle" font-family="JetBrains Mono, monospace">HUMANO</text>
+
+      <!-- ══ SETAS ══ -->
+
+      <!-- Fornecedor → Monitor -->
+      <line x1="162" y1="227" x2="208" y2="227" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr)"/>
+      <text x="185" y="221" fill="#64748b" font-size="8" text-anchor="middle" font-family="JetBrains Mono, monospace">PDF</text>
+
+      <!-- Monitor → Extração -->
+      <line x1="320" y1="215" x2="358" y2="195" stroke="#fbbf24" stroke-width="1.5" marker-end="url(#arr-yellow)"/>
+
+      <!-- Monitor → Parsing -->
+      <line x1="320" y1="230" x2="358" y2="270" stroke="#fbbf24" stroke-width="1.5" marker-end="url(#arr-yellow)"/>
+
+      <!-- Extração → Validação -->
+      <line x1="482" y1="183" x2="528" y2="210" stroke="#34d399" stroke-width="1.5" marker-end="url(#arr-green)"/>
+
+      <!-- Parsing → Validação -->
+      <line x1="482" y1="283" x2="528" y2="253" stroke="#34d399" stroke-width="1.5" marker-end="url(#arr-green)"/>
+
+      <!-- Validação → ERP (OK) -->
+      <line x1="652" y1="210" x2="698" y2="183" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#arr-violet)"/>
+      <text x="680" y="193" fill="#a78bfa" font-size="8" text-anchor="middle" font-family="JetBrains Mono, monospace">OK</text>
+
+      <!-- Validação → Planilha -->
+      <line x1="652" y1="240" x2="698" y2="258" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr)"/>
+
+      <!-- Validação → Revisão Humana (exceção) -->
+      <path d="M 590 270 L 590 360 Q 590 380 570 385 L 492 420" fill="none" stroke="#fb7185" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arr-rose)"/>
+      <text x="600" y="340" fill="#fb7185" font-size="8" font-family="JetBrains Mono, monospace">exceção</text>
+
+      <!-- Revisão → ERP (depois da aprovação humana) -->
+      <path d="M 492 437 L 760 437 L 760 207" fill="none" stroke="#fb7185" stroke-width="1" stroke-dasharray="4,4" marker-end="url(#arr-rose)"/>
+      <text x="650" y="445" fill="#fb7185" font-size="7" text-anchor="middle" font-family="JetBrains Mono, monospace">aprovado</text>
+
+      <!-- ══ LEGENDA ══ -->
+      <text x="20" y="420" fill="white" font-size="10" font-weight="600" font-family="JetBrains Mono, monospace">Legenda</text>
+
+      <rect x="20" y="432" width="14" height="10" rx="2" fill="rgba(6,78,59,.4)" stroke="#34d399" stroke-width="1"/>
+      <text x="40" y="440" fill="#94a3b8" font-size="8" font-family="JetBrains Mono, monospace">IA / Extração</text>
+
+      <rect x="20" y="448" width="14" height="10" rx="2" fill="rgba(120,53,15,.3)" stroke="#fbbf24" stroke-width="1"/>
+      <text x="40" y="456" fill="#94a3b8" font-size="8" font-family="JetBrains Mono, monospace">Automático</text>
+
+      <rect x="20" y="464" width="14" height="10" rx="2" fill="rgba(76,29,149,.4)" stroke="#a78bfa" stroke-width="1"/>
+      <text x="40" y="472" fill="#94a3b8" font-size="8" font-family="JetBrains Mono, monospace">Sistema destino</text>
+
+      <rect x="20" y="480" width="14" height="10" rx="2" fill="rgba(136,19,55,.3)" stroke="#fb7185" stroke-width="1"/>
+      <text x="40" y="488" fill="#94a3b8" font-size="8" font-family="JetBrains Mono, monospace">Humano</text>
+
+      <line x1="20" y1="500" x2="34" y2="500" stroke="#fb7185" stroke-width="1" stroke-dasharray="3,3"/>
+      <text x="40" y="503" fill="#94a3b8" font-size="8" font-family="JetBrains Mono, monospace">Fluxo de exceção</text>
+
+      <rect x="20" y="510" width="14" height="10" rx="2" fill="rgba(30,41,59,.5)" stroke="#94a3b8" stroke-width="1"/>
+      <text x="40" y="518" fill="#94a3b8" font-size="8" font-family="JetBrains Mono, monospace">Externo / Saída</text>
+
+    </svg>
+  </div>
+
+  <!-- Info Cards -->
+  <div class="cards">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-dot emerald"></div>
+        <h3>Etapas de IA</h3>
+      </div>
+      <ul>
+        <li>• pdfplumber: extração de texto de PDFs nativos</li>
+        <li>• Tesseract OCR: PDFs digitalizados (imagem)</li>
+        <li>• LLM (Claude / GPT-4o): parsing semântico</li>
+        <li>• Score de confiança por item extraído</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-dot amber"></div>
+        <h3>Regras de Validação</h3>
+      </div>
+      <ul>
+        <li>• Grades de preço devem ser crescentes</li>
+        <li>• Variação &gt; 30% vs tabela anterior → alerta</li>
+        <li>• Campos obrigatórios presentes</li>
+        <li>• Errata declarada no próprio PDF incorporada</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-dot rose"></div>
+        <h3>Fila Humana (&lt; 10%)</h3>
+      </div>
+      <ul>
+        <li>• Score de confiança baixo do LLM</li>
+        <li>• Layout nunca visto antes</li>
+        <li>• Variação de preço anormal</li>
+        <li>• PDF ilegível / OCR de baixa qualidade</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="footer">
+    Novo Ambiente · Case Analista de IA e Automação de Processos · Dezembro 2026
+  </p>
+</div>
+</body>
+</html>
