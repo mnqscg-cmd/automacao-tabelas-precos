@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel Estratégico · Novo Ambiente</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* ═══ NOVO AMBIENTE DS ══════════════════════════════════════════════ */
+:root {
+  --black:#000; --white:#fff;
+  --gray-dk:#545454; --gray-md:#8E8E8E; --gray-lt:#A2A2A2; --gray-bg:#F1F1F1;
+  --border:#E0E0E0; --border2:#F4F4F4;
+  --red:#A21012; --green:#1A6640; --amber:#7A6020; --blue:#1A3C6E;
+  --red-bg:#FDF0F0; --green-bg:#EBF5EE; --amber-bg:#FDF8EC; --blue-bg:#EBF0F8;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Lato',sans-serif;background:var(--gray-bg);color:var(--black);display:flex;height:100vh;overflow:hidden;}
+
+/* ══ SIDEBAR ══ */
+.sidebar{width:210px;min-width:210px;background:var(--white);border-right:1px solid var(--border);display:flex;flex-direction:column;height:100vh;overflow-y:auto;}
+.sb-logo{padding:22px 18px 18px;border-bottom:1px solid var(--border);}
+.sb-logo-brand{font-family:'Tajawal',sans-serif;font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;line-height:1.5;}
+.sb-logo-sub{font-size:9px;color:var(--gray-lt);letter-spacing:1.5px;text-transform:uppercase;margin-top:1px;}
+.sb-section{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gray-lt);padding:18px 18px 6px;}
+.sb-nav{padding:0 10px 12px;}
+.sb-item{display:flex;align-items:center;justify-content:space-between;padding:9px 10px;cursor:pointer;font-size:11px;font-weight:400;letter-spacing:0.5px;text-transform:uppercase;color:var(--gray-dk);transition:background .15s;}
+.sb-item:hover{background:var(--gray-bg);}
+.sb-item.active{background:var(--black);color:var(--white);font-weight:700;}
+.sb-badge{font-family:'Tajawal',sans-serif;font-size:10px;font-weight:500;padding:1px 7px;background:var(--gray-bg);color:var(--gray-dk);}
+.sb-item.active .sb-badge{background:rgba(255,255,255,.15);color:var(--white);}
+.sb-badge.alert{background:var(--red);color:var(--white);}
+.sb-badge.ok{background:var(--green-bg);color:var(--green);}
+.sb-foot{margin-top:auto;padding:14px 18px;border-top:1px solid var(--border);font-size:9px;color:var(--gray-lt);letter-spacing:.5px;line-height:1.7;}
+
+/* ══ MAIN ══ */
+.main{flex:1;overflow-y:auto;display:flex;flex-direction:column;}
+
+/* ══ TOPBAR ══ */
+.topbar{background:var(--white);border-bottom:1px solid var(--border);padding:0 28px;height:52px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20;}
+.topbar-title{font-family:'Tajawal',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gray-dk);}
+.topbar-title span{color:var(--black);}
+.btn-pill{font-size:10px;font-weight:500;letter-spacing:1px;text-transform:uppercase;padding:5px 14px;border:1px solid var(--border);color:var(--gray-dk);background:var(--white);cursor:pointer;}
+.btn-pill:hover{border-color:var(--black);color:var(--black);}
+.btn-pill.primary{background:var(--black);color:var(--white);border-color:var(--black);}
+
+/* ══ CONTENT ══ */
+.content{padding:24px 28px;display:flex;flex-direction:column;gap:18px;flex:1;}
+
+/* ══ VIEW SECTIONS ══ */
+.view{display:none;}
+.view.active{display:flex;flex-direction:column;gap:18px;}
+
+/* ══ MONTH TIMELINE ══ */
+.timeline-wrap{background:var(--white);border:1px solid var(--border);padding:20px 24px;}
+.timeline-label{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gray-lt);margin-bottom:14px;}
+.timeline{display:flex;gap:0;width:100%;position:relative;}
+.timeline::before{content:'';position:absolute;top:18px;left:0;right:0;height:1px;background:var(--border);}
+.month-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;position:relative;z-index:1;}
+.month-dot{width:10px;height:10px;border-radius:0;background:var(--border);border:2px solid var(--white);transition:all .15s;position:relative;}
+.month-dot.has-data{background:var(--black);}
+.month-dot.alert{background:var(--red);}
+.month-dot.future{background:var(--border);}
+.month-btn.active .month-dot{width:14px;height:14px;background:var(--black);outline:3px solid rgba(0,0,0,.15);}
+.month-btn.active .month-dot.alert{background:var(--red);outline-color:rgba(162,16,18,.2);}
+.month-label{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gray-lt);transition:color .15s;}
+.month-btn.active .month-label{color:var(--black);}
+.month-btn:hover .month-label{color:var(--gray-dk);}
+.month-kpi{font-family:'Tajawal',sans-serif;font-size:10px;font-weight:500;color:var(--gray-md);}
+.month-btn.active .month-kpi{color:var(--black);}
+.month-trend{font-size:9px;}
+.trend-up{color:var(--green);}
+.trend-dn{color:var(--red);}
+
+/* ══ KPI ROW ══ */
+.kpi-row{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;}
+.kpi{background:var(--white);border:1px solid var(--border);padding:18px 20px;}
+.kpi-label{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gray-lt);margin-bottom:6px;}
+.kpi-num{font-family:'Tajawal',sans-serif;font-size:28px;font-weight:700;line-height:1;}
+.kpi-sub{font-size:10px;color:var(--gray-md);margin-top:5px;}
+.kpi-sub .up{color:var(--green);font-weight:700;}
+.kpi-sub .dn{color:var(--red);font-weight:700;}
+.kpi-bar{height:3px;background:var(--border);margin-top:10px;}
+.kpi-bar-fill{height:100%;background:var(--black);}
+.kpi-bar-fill.over{background:var(--green);}
+.kpi-bar-fill.under{background:var(--red);}
+
+/* ══ GRID LAYOUTS ══ */
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.grid-6-4{display:grid;grid-template-columns:1fr 320px;gap:16px;}
+
+/* ══ PANEL ══ */
+.panel{background:var(--white);border:1px solid var(--border);}
+.panel-h{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--border);}
+.panel-title{font-family:'Tajawal',sans-serif;font-size:11px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;}
+.panel-sub{font-size:10px;color:var(--gray-md);letter-spacing:.3px;}
+.panel-action{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--gray-md);cursor:pointer;}
+.panel-action:hover{color:var(--black);}
+
+/* ══ RANKING TABLE ══ */
+.rank-table{width:100%;border-collapse:collapse;font-size:11px;}
+.rank-table th{font-size:8px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gray-lt);padding:9px 14px;text-align:left;border-bottom:1px solid var(--border);}
+.rank-table th.right{text-align:right;}
+.rank-table td{padding:10px 14px;border-bottom:1px solid var(--border2);vertical-align:middle;}
+.rank-table tr:last-child td{border-bottom:none;}
+.rank-table tr:hover td{background:#FAFAFA;}
+.rank-num{font-family:'Tajawal',sans-serif;font-size:14px;font-weight:700;color:var(--gray-lt);width:28px;}
+.rank-num.top{color:var(--black);}
+.rank-code{font-family:monospace;font-size:9px;font-weight:700;color:var(--gray-md);padding:2px 5px;border:1px solid var(--border);}
+.rank-name{font-size:11px;font-weight:400;letter-spacing:.4px;text-transform:uppercase;color:var(--black);}
+.rank-sub{font-size:10px;color:var(--gray-md);}
+.rank-val{font-family:'Tajawal',sans-serif;font-size:12px;font-weight:500;text-align:right;}
+.rank-bar-cell{width:80px;}
+.rank-bar{height:3px;background:var(--border);}
+.rank-bar-fill{height:100%;background:var(--black);}
+.rank-delta{font-size:10px;text-align:right;}
+
+/* ══ CHART BAR (CSS) ══ */
+.chart-wrap{padding:16px 18px 12px;}
+.chart-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.chart-row-label{font-size:10px;letter-spacing:.5px;text-transform:uppercase;color:var(--gray-dk);width:36px;text-align:right;}
+.chart-bar-wrap{flex:1;height:16px;background:var(--border2);position:relative;}
+.chart-bar-bg{position:absolute;inset:0;background:var(--border2);}
+.chart-bar-actual{position:absolute;left:0;top:0;bottom:0;background:var(--black);transition:width .4s;}
+.chart-bar-target{position:absolute;top:0;bottom:0;width:2px;background:var(--red);opacity:.6;}
+.chart-row-val{font-family:'Tajawal',sans-serif;font-size:11px;font-weight:500;width:70px;text-align:right;}
+
+/* ══ STATUS BADGE ══ */
+.badge{display:inline-block;font-size:8px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:2px 7px;white-space:nowrap;}
+.badge-ok{background:var(--green-bg);color:var(--green);}
+.badge-alert{background:var(--red-bg);color:var(--red);border:1px solid #F0C0C0;}
+.badge-warn{background:var(--amber-bg);color:var(--amber);}
+.badge-info{background:var(--blue-bg);color:var(--blue);}
+.badge-neutral{background:var(--gray-bg);color:var(--gray-dk);}
+
+/* ══ BENCHMARK ══ */
+.bench-table{width:100%;border-collapse:collapse;font-size:11px;}
+.bench-table th{font-size:8px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gray-lt);padding:10px 14px;text-align:left;border-bottom:1px solid var(--border);}
+.bench-table th.right{text-align:right;}
+.bench-table td{padding:11px 14px;border-bottom:1px solid var(--border2);vertical-align:middle;}
+.bench-table tr:last-child td{border-bottom:none;}
+.bench-table tr:hover td{background:#FAFAFA;}
+.bench-our{font-family:'Tajawal',sans-serif;font-size:12px;font-weight:700;color:var(--black);}
+.bench-comp{font-family:'Tajawal',sans-serif;font-size:12px;font-weight:500;color:var(--gray-dk);}
+.bench-diff-pos{font-family:'Tajawal',sans-serif;font-size:11px;font-weight:700;color:var(--green);}
+.bench-diff-neg{font-family:'Tajawal',sans-serif;font-size:11px;font-weight:700;color:var(--red);}
+.bench-diff-eq {font-family:'Tajawal',sans-serif;font-size:11px;color:var(--gray-md);}
+.bench-last{font-size:9px;color:var(--gray-lt);letter-spacing:.5px;}
+
+/* ══ PRICE TABLE ══ */
+.pt-table{width:100%;border-collapse:collapse;font-size:11px;}
+.pt-table th{font-size:8px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gray-lt);padding:9px 12px;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap;position:sticky;top:0;background:var(--white);}
+.pt-table th.right{text-align:right;}
+.pt-table td{padding:9px 12px;border-bottom:1px solid var(--border2);vertical-align:middle;}
+.pt-table tr:last-child td{border-bottom:none;}
+.pt-table tr:hover td{background:#FAFAFA;}
+.pt-table tr.pt-alert td{background:#FDF8F8;}
+.pt-code{font-family:monospace;font-size:9px;font-weight:700;color:var(--gray-md);padding:1px 5px;border:1px solid var(--border);}
+.pt-name{font-size:11px;font-weight:400;letter-spacing:.4px;text-transform:uppercase;color:var(--black);}
+.pt-var{font-size:10px;color:var(--gray-dk);}
+.pt-price{font-family:'Tajawal',sans-serif;font-size:11px;font-weight:500;text-align:right;white-space:nowrap;}
+.pt-price.alert-val{color:var(--red);font-weight:700;}
+.pt-price.na{color:var(--gray-lt);font-size:9px;font-weight:400;}
+.pt-price.consult{color:var(--blue);font-size:9px;text-transform:uppercase;letter-spacing:.5px;}
+
+/* ══ FILTERS ══ */
+.filter-row{display:flex;gap:6px;padding:10px 18px;border-bottom:1px solid var(--border);overflow-x:auto;flex-wrap:nowrap;}
+.f-chip{font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:4px 12px;border:1px solid var(--border);color:var(--gray-md);cursor:pointer;white-space:nowrap;transition:all .15s;}
+.f-chip:hover,.f-chip.active{background:var(--black);color:var(--white);border-color:var(--black);}
+
+/* ══ SECTION LABEL ══ */
+.sec-label{font-family:'Tajawal',sans-serif;font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gray-lt);margin-bottom:10px;}
+
+/* ══ BENCH HEADER ══ */
+.bench-kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px;}
+
+/* ══ MONTH DATA display ══ */
+.month-detail{display:none;}
+.month-detail.active{display:flex;flex-direction:column;gap:16px;}
+
+/* ══ ALERTS IN TIMELINE ══ */
+.timeline-alerts{display:flex;gap:8px;flex-wrap:wrap;padding:12px 24px 16px;border-top:1px solid var(--border2);}
+.t-alert-chip{font-size:9px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:3px 10px;cursor:default;}
+
+/* ══ GOAL DONUT (CSS) ══ */
+.goal-visual{padding:16px 20px;display:flex;gap:16px;align-items:center;}
+.goal-ring{width:64px;height:64px;border-radius:0;border:4px solid var(--black);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.goal-pct{font-family:'Tajawal',sans-serif;font-size:16px;font-weight:700;}
+.goal-text{flex:1;}
+.goal-title{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--black);margin-bottom:3px;}
+.goal-desc{font-size:11px;color:var(--gray-dk);line-height:1.5;}
+
+/* ══ FOOTER ══ */
+.content-footer{padding:16px 28px;border-top:1px solid var(--border);background:var(--white);display:flex;gap:20px;align-items:center;font-size:9px;color:var(--gray-lt);letter-spacing:.5px;text-transform:uppercase;}
+.content-footer a{color:var(--gray-md);text-decoration:none;}
+.content-footer a:hover{color:var(--black);}
+
+/* ══ SCROLLABLE TABLE WRAPPER ══ */
+.table-scroll{overflow-x:auto;max-height:420px;overflow-y:auto;}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sb-logo">
+    <div class="sb-logo-brand">Painel<br>Estratégico</div>
+    <div class="sb-logo-sub">Equipe de Vendas</div>
+  </div>
+
+  <div class="sb-section">Módulos</div>
+  <div class="sb-nav">
+    <div class="sb-item active" onclick="showView('vendas')">
+      Vendas Mensais
+      <span class="sb-badge">12</span>
+    </div>
+    <div class="sb-item" onclick="showView('benchmark')">
+      Benchmark
+      <span class="sb-badge alert">8</span>
+    </div>
+    <div class="sb-item" onclick="showView('precos')">
+      Tabela de Preços
+      <span class="sb-badge">29</span>
+    </div>
+  </div>
+
+  <div class="sb-section">Alertas</div>
+  <div class="sb-nav">
+    <div class="sb-item" onclick="showView('precos')">
+      Erros no PDF
+      <span class="sb-badge alert">1</span>
+    </div>
+    <div class="sb-item" onclick="showView('benchmark')">
+      Concorrência +5%
+      <span class="sb-badge alert">3</span>
+    </div>
+    <div class="sb-item" onclick="showView('vendas')">
+      Metas em risco
+      <span class="sb-badge">2</span>
+    </div>
+  </div>
+
+  <div class="sb-section">Filtros Rápidos</div>
+  <div class="sb-nav">
+    <div class="sb-item">Sofás</div>
+    <div class="sb-item">Poltronas</div>
+    <div class="sb-item">Mesas</div>
+    <div class="sb-item">Herman Miller</div>
+  </div>
+
+  <div class="sb-foot">
+    <strong style="color:var(--gray-md)">Oficina Modelo Móveis</strong><br>
+    Tabela nº 27 · 2027<br>
+    Atualizado: Jan 2027
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="topbar-title"><span id="view-title">Vendas Mensais</span> · 2027</div>
+    <div style="display:flex;gap:8px">
+      <button class="btn-pill">Exportar</button>
+      <button class="btn-pill primary">↓ Relatório PDF</button>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- ══ VIEW: VENDAS MENSAIS ══════════════════════════════════════ -->
+    <div class="view active" id="view-vendas">
+
+      <!-- TIMELINE -->
+      <div class="timeline-wrap">
+        <div class="timeline-label">Clique no mês para ver os detalhes</div>
+        <div class="timeline" id="timeline">
+          <!-- months rendered by JS -->
+        </div>
+        <div class="timeline-alerts" id="timeline-alerts"></div>
+      </div>
+
+      <!-- MONTH DETAIL (rendered by JS) -->
+      <div id="month-detail-area"></div>
+
+    </div>
+
+    <!-- ══ VIEW: BENCHMARK ═══════════════════════════════════════════ -->
+    <div class="view" id="view-benchmark">
+
+      <div class="sec-label">Benchmark da Concorrência · Atualizado Jan/2027</div>
+
+      <!-- KPIs benchmark -->
+      <div class="bench-kpi-row">
+        <div class="kpi"><div class="kpi-label">Produtos Monitorados</div><div class="kpi-num">8</div><div class="kpi-sub">concorrentes diretos</div></div>
+        <div class="kpi"><div class="kpi-label">Mais Baratos que Concorrência</div><div class="kpi-num" style="color:var(--green)">5</div><div class="kpi-sub"><span class="up">63%</span> dos produtos</div></div>
+        <div class="kpi"><div class="kpi-label">Em Paridade</div><div class="kpi-num">2</div><div class="kpi-sub">diferença &lt; 2%</div></div>
+        <div class="kpi"><div class="kpi-label">Acima do Mercado</div><div class="kpi-num" style="color:var(--red)">1</div><div class="kpi-sub"><span class="dn">revisar posicionamento</span></div></div>
+      </div>
+
+      <!-- BENCH TABLE ESTOFADOS -->
+      <div class="panel">
+        <div class="panel-h">
+          <div><div class="panel-title">Estofados · Sofás e Poltronas</div><div class="panel-sub">Comparativo preço Grade 1 (tecido mais acessível)</div></div>
+          <div class="panel-action">Jan 2027</div>
+        </div>
+        <div class="filter-row">
+          <div class="f-chip active">Todos</div>
+          <div class="f-chip">Mais Baratos</div>
+          <div class="f-chip">Em Risco</div>
+          <div class="f-chip">Premium</div>
+        </div>
+        <div class="table-scroll">
+          <table class="bench-table">
+            <thead><tr>
+              <th>Produto · Código</th>
+              <th>Categoria</th>
+              <th class="right">Nosso Preço G1</th>
+              <th>Concorrente</th>
+              <th class="right">Preço Concorrente</th>
+              <th class="right">Diferença</th>
+              <th>Posição</th>
+              <th>Atualização</th>
+            </tr></thead>
+            <tbody>
+              <tr>
+                <td><div class="rank-name">Sofá Jatobá 2L</div><span class="rank-code">JAT-01</span></td>
+                <td><span class="badge badge-neutral">Sofá</span></td>
+                <td><span class="bench-our">R$ 9.870</span></td>
+                <td><span style="font-size:11px;color:var(--gray-dk)">Roche Bobois · Mah Jong</span></td>
+                <td><span class="bench-comp">R$ 14.200</span></td>
+                <td><span class="bench-diff-pos">−30,5%</span></td>
+                <td><span class="badge badge-ok">Vantagem</span></td>
+                <td><span class="bench-last">15 jan</span></td>
+              </tr>
+              <tr>
+                <td><div class="rank-name">Sofá Peroba 3L</div><span class="rank-code">PER-02</span></td>
+                <td><span class="badge badge-neutral">Sofá</span></td>
+                <td><span class="bench-our">R$ 10.980</span></td>
+                <td><span style="font-size:11px;color:var(--gray-dk)">Tok&Stok · Vince 3L</span></td>
+                <td><span class="bench-comp">R$ 8.900</span></td>
+                <td><span class="bench-diff-neg">+23,4%</span></td>
+                <td><span class="badge badge-alert">Revisar</span></td>
+                <td><span class="bench-last">12 jan</span></td>
+              </tr>
+              <tr>
+                <td><div class="rank-name">Poltrona Ingá c/ braços</div><span class="rank-code">ING-01</span></td>
+                <td><span class="badge badge-neutral">Poltrona</span></td>
+                <td><span class="bench-our">R$ 3.690</span></td>
+                <td><span style="font-size:11px;color:var(--gray-dk)">Dpot · Poltrona Mole</span></td>
+                <td><span class="bench-comp">R$ 4.100</span></td>
+                <td><span class="bench-diff-pos">−10,0%</span></td>
+                <td><span class="badge badge-ok">Vantagem</span></td>
+                <td><span class="bench-last">10 jan</span></td>
+              </tr>
+              <tr>
+                <td><div class="rank-name">Poltrona Cambará</div><span class="rank-code">CAM-01</span></td>
+                <td><span class="badge badge-neutral">Poltrona</span></td>
+                <td><span class="bench-our">R$ 4.290</span></td>
+                <td><span style="font-size:11px;color:var(--gray-dk)">Poltrona Frau · Archibald</span></td>
+                <td><span class="bench-comp">R$ 4.350</span></td>
+                <td><span class="bench-diff-pos">−1,4%</span></td>
+                <td><span class="badge badge-warn">Paridade</span></td>
+                <td><span class="bench-last">08 jan</span></td>
+              </tr>
+              <tr>
+                <td><div class="rank-name">Sofá Jatobá c/ Chaise</div><span class="rank-code">JAT-03</span></td>
+                <td><span class="badge badge-neutral">Sofá</span></td>
+                <td><span class="bench-our">R$ 17.480</span></td>
+                <td><span style="font-size:11px;color:var(--gray-dk)">Roche Bobois · Feng Shui</span></td>
+                <td><span class="bench-comp">R$ 22.800</span></td>
+                <td><span class="bench-diff-pos">−23,3%</span></td>
+                <td><span class="badge badge-ok">Vantagem</span></td>
+                <td><span class="bench-last">15 jan</span></td>
+              </tr>
+              <tr>
+                <td><div class="rank-name">Chaise Aroeira</div><span class="rank-code">ARO-01</span></td>
+                <td><span class="badge badge-neutral">Chaise</span></td>
+                <td><span class="bench-our">R$ 6.120</span></td>
+                <td><span style="font-size:11px;color:var(--gray-dk)">BoConcept · Adelaide</span></td>
+                <td><span class="bench-comp">R$ 6.080</span></td>
+                <td><span class="bench-diff-neg">+0,7%</span></td>
+                <td><span class="badge badge-warn">Paridade</span></td>
+                <td><span class="bench-last">11 jan</span></td>
+              </tr>
+              <tr>
+                <td><div class="rank-name">Sofá Ipê Modular</div><span class="rank-code">IPE-02</span></td>
+                <td><span class="badge badge-neutral">Modular</span></td>
+                <td><span class="bench-our">R$ 4.870</span></td>
+                <td><span style="font-size:11px;color:var(--gray-dk)">Dpot · Sofá Vegas Mod.</span></td>
+                <td><span class="bench-comp">R$ 5.900</span></td>
+                <td><span class="bench-diff-pos">−17,5%</span></td>
+                <td><span class="badge badge-ok">Vantagem</span></td>
+                <td><span class="bench-last">09 jan</span></td>
+              </tr>
+              <tr>
+                <td><div class="rank-name">Mesa Basalto 180</div><span class="rank-code">BAS-180</span></td>
+                <td><span class="badge badge-neutral">Mesa</span></td>
+                <td><span class="bench-our">R$ 6.850</span></td>
+                <td><span style="font-size:11px;color:var(--gray-dk)">Roche Bobois · Extravagance</span></td>
+                <td><span class="bench-comp">R$ 9.400</span></td>
+                <td><span class="bench-diff-pos">−27,1%</span></td>
+                <td><span class="badge badge-ok">Vantagem</span></td>
+                <td><span class="bench-last">13 jan</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- BENCH NOTES -->
+      <div class="grid-2">
+        <div class="panel">
+          <div class="panel-h"><div class="panel-title">Oportunidades Identificadas</div></div>
+          <div style="padding:16px 18px;display:flex;flex-direction:column;gap:12px;">
+            <div style="border-left:3px solid var(--green);padding-left:12px;">
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px">JAT-01 · Sofá Jatobá</div>
+              <div style="font-size:11px;color:var(--gray-dk)">30% mais barato que Roche Bobois. Argumento forte para perfil premium consciente. Usar em materiais de vendas.</div>
+            </div>
+            <div style="border-left:3px solid var(--green);padding-left:12px;">
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px">IPE-02 · Modular Ipê</div>
+              <div style="font-size:11px;color:var(--gray-dk)">17% de vantagem no segmento modular. Destaque em home office e apartamentos compactos.</div>
+            </div>
+            <div style="border-left:3px solid var(--green);padding-left:12px;">
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px">BAS-180 · Mesa Basalto</div>
+              <div style="font-size:11px;color:var(--gray-dk)">27% abaixo de concorrente direto. Montar pacotes mesa + cadeira para aumentar ticket médio.</div>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-h"><div class="panel-title">Riscos a Monitorar</div></div>
+          <div style="padding:16px 18px;display:flex;flex-direction:column;gap:12px;">
+            <div style="border-left:3px solid var(--red);padding-left:12px;">
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px">PER-02 · Sofá Peroba 3L</div>
+              <div style="font-size:11px;color:var(--gray-dk)">23% acima do Tok&Stok Vince. Revisar posicionamento ou reforçar argumento de qualidade (madeira maciça, molas ensacadas).</div>
+            </div>
+            <div style="border-left:3px solid var(--amber);padding-left:12px;">
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px">ARO-01 · Chaise Aroeira</div>
+              <div style="font-size:11px;color:var(--gray-dk)">Praticamente em paridade com BoConcept. Monitorar ativamente — qualquer alta de preço pode criar desvantagem.</div>
+            </div>
+            <div style="border-left:3px solid var(--amber);padding-left:12px;">
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px">CAM-01 · Poltrona Cambará</div>
+              <div style="font-size:11px;color:var(--gray-dk)">Paridade com Poltrona Frau. Alta de 2% elimina vantagem. Couro corrigido para R$ 7.940 — verificar impacto no segmento premium.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ══ VIEW: TABELA DE PREÇOS ════════════════════════════════════ -->
+    <div class="view" id="view-precos">
+
+      <div class="sec-label">Tabela Oficial · Oficina Modelo Móveis · Tabela nº 27</div>
+
+      <!-- KPIs preços -->
+      <div class="kpi-row">
+        <div class="kpi"><div class="kpi-label">Total de Itens</div><div class="kpi-num">29</div><div class="kpi-sub">15 estofados · 14 móveis</div></div>
+        <div class="kpi"><div class="kpi-label">Alertas</div><div class="kpi-num" style="color:var(--red)">1</div><div class="kpi-sub"><span class="dn">JAT-02 Grade 2</span></div></div>
+        <div class="kpi"><div class="kpi-label">Errata Aplicada</div><div class="kpi-num" style="color:var(--green)">1</div><div class="kpi-sub"><span class="up">CAM-01 Couro</span></div></div>
+        <div class="kpi"><div class="kpi-label">Sob Consulta</div><div class="kpi-num">2</div><div class="kpi-sub">IPE-01 Couro · ARD Laca</div></div>
+        <div class="kpi"><div class="kpi-label">Vigência</div><div class="kpi-num small" style="font-size:20px">04/01</div><div class="kpi-sub">a partir de 2027</div></div>
+      </div>
+
+      <!-- GRADES LEGEND -->
+      <div class="panel" style="padding:14px 18px;">
+        <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:center;">
+          <div style="font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gray-lt)">Grades de Tecido:</div>
+          <div style="font-size:11px;color:var(--gray-dk)"><strong style="color:var(--black)">G1</strong> Linho misto e algodão</div>
+          <div style="font-size:11px;color:var(--gray-dk)"><strong style="color:var(--black)">G2</strong> Bouclé e chenille</div>
+          <div style="font-size:11px;color:var(--gray-dk)"><strong style="color:var(--black)">G3</strong> Veludo</div>
+          <div style="font-size:11px;color:var(--gray-dk)"><strong style="color:var(--black)">G4</strong> Linho puro</div>
+          <div style="font-size:11px;color:var(--gray-dk)"><strong style="color:var(--black)">Couro</strong> Natural semianilina</div>
+          <span class="badge badge-alert" style="margin-left:auto">IPI 5% não incluso</span>
+        </div>
+      </div>
+
+      <!-- ESTOFADOS TABLE -->
+      <div class="panel">
+        <div class="panel-h">
+          <div><div class="panel-title">Estofados</div><div class="panel-sub">Sofás, Poltronas, Chaises e Pufes · Preços R$ por unidade</div></div>
+          <div class="panel-action">15 itens</div>
+        </div>
+        <div class="filter-row">
+          <div class="f-chip active">Todos</div>
+          <div class="f-chip">Sofás</div>
+          <div class="f-chip">Poltronas</div>
+          <div class="f-chip">Chaise & Pufes</div>
+          <div class="f-chip">Modulares</div>
+        </div>
+        <div class="table-scroll">
+          <table class="pt-table">
+            <thead><tr>
+              <th>Código</th><th>Produto</th><th>Configuração</th><th>Medidas (cm)</th>
+              <th class="right">Grade 1</th><th class="right">Grade 2</th><th class="right">Grade 3</th><th class="right">Grade 4</th><th class="right">Couro</th><th>Status</th>
+            </tr></thead>
+            <tbody>
+              <tr><td><span class="pt-code">JAT-01</span></td><td><span class="pt-name">Sofá Jatobá</span></td><td><span class="pt-var">2 lugares</span></td><td><span class="pt-var" style="font-family:monospace">180×95×80</span></td><td><span class="pt-price">9.870,00</span></td><td><span class="pt-price">10.540,00</span></td><td><span class="pt-price">11.620,00</span></td><td><span class="pt-price">12.380,00</span></td><td><span class="pt-price">15.900,00</span></td><td><span class="badge badge-ok">OK</span></td></tr>
+              <tr class="pt-alert"><td><span class="pt-code">JAT-02</span></td><td><span class="pt-name">Sofá Jatobá</span></td><td><span class="pt-var">3 lugares</span></td><td><span class="pt-var" style="font-family:monospace">220×95×80</span></td><td><span class="pt-price">12.950,00</span></td><td><span class="pt-price alert-val" title="Valor suspeito — verificar">⚠ 1.389,00</span></td><td><span class="pt-price">15.210,00</span></td><td><span class="pt-price">16.240,00</span></td><td><span class="pt-price">20.850,00</span></td><td><span class="badge badge-alert">Revisar</span></td></tr>
+              <tr><td><span class="pt-code">JAT-03</span></td><td><span class="pt-name">Sofá Jatobá</span></td><td><span class="pt-var">3L + chaise</span></td><td><span class="pt-var" style="font-family:monospace">280×160×80</span></td><td><span class="pt-price">17.480,00</span></td><td><span class="pt-price">18.750,00</span></td><td><span class="pt-price">20.530,00</span></td><td><span class="pt-price">21.920,00</span></td><td><span class="pt-price">28.140,00</span></td><td><span class="badge badge-ok">OK</span></td></tr>
+              <tr><td><span class="pt-code">CAM-01</span></td><td><span class="pt-name">Poltrona Cambará</span></td><td><span class="pt-var">Única · enc. alto</span></td><td><span class="pt-var" style="font-family:monospace">78×82×95</span></td><td><span class="pt-price">4.290,00</span></td><td><span class="pt-price">4.580,00</span></td><td><span class="pt-price">5.040,00</span></td><td><span class="pt-price na">—</span></td><td><span class="pt-price" title="Corrigido de 7.490 para 7.940">7.940,00 ✓</span></td><td><span class="badge badge-ok" style="background:#EBF5F3;color:#0E5C3A">Corrigido</span></td></tr>
+              <tr><td><span class="pt-code">ING-01</span></td><td><span class="pt-name">Poltrona Ingá</span></td><td><span class="pt-var">Com braços</span></td><td><span class="pt-var" style="font-family:monospace">75×80×78</span></td><td><span class="pt-price">3.690,00</span></td><td><span class="pt-price">3.940,00</span></td><td><span class="pt-price">4.340,00</span></td><td><span class="pt-price">4.630,00</span></td><td><span class="pt-price">5.950,00</span></td><td><span class="badge badge-ok">OK</span></td></tr>
+              <tr><td><span class="pt-code">ING-02</span></td><td><span class="pt-name">Poltrona Ingá</span></td><td><span class="pt-var">Sem braços</span></td><td><span class="pt-var" style="font-family:monospace">62×80×78</span></td><td><span class="pt-price">3.150,00</span></td><td><span class="pt-price">3.360,00</span></td><td><span class="pt-price">3.700,00</span></td><td><span class="pt-price">3.950,00</span></td><td><span class="pt-price">5.080,00</span></td><td><span class="badge badge-ok">OK</span></td></tr>
+              <tr><td><span class="pt-code">ARO-01</span></td><td><span class="pt-name">Chaise Aroeira</span></td><td><span class="pt-var">Única</span></td><td><span class="pt-var" style="font-family:monospace">165×70×85</span></td><td><span class="pt-price">6.120,00</span></td><td><span class="pt-price">6.540,00</span></td><td><span class="pt-price">7.200,00</span></td><td><span class="pt-price">7.690,00</span></td><td><span class="pt-price">9.880,00</span></td><td><span class="badge badge-ok">OK</span></td></tr>
+              <tr><td><span class="pt-code">IPE-01</span></td><td><span class="pt-name">Sofá Ipê</span></td><td><span class="pt-var">Módulo canto</span></td><td><span class="pt-var" style="font-family:monospace">100×100×75</span></td><td><span class="pt-price">5.980,00</span></td><td><span class="pt-price">6.390,00</span></td><td><span class="pt-price">7.040,00</span></td><td><span class="pt-price">7.510,00</span></td><td><span class="pt-price consult">sob consulta</span></td><td><span class="badge badge-info">Consultar</span></td></tr>
+              <tr><td><span class="pt-code">IPE-02</span></td><td><span class="pt-name">Sofá Ipê</span></td><td><span class="pt-var">Módulo central</span></td><td><span class="pt-var" style="font-family:monospace">90×100×75</span></td><td><span class="pt-price">4.870,00</span></td><td><span class="pt-price">5.200,00</span></td><td><span class="pt-price">5.730,00</span></td><td><span class="pt-price">6.110,00</span></td><td><span class="pt-price">7.860,00</span></td><td><span class="badge badge-ok">OK</span></td></tr>
+              <tr><td><span class="pt-code">IPE-03</span></td><td><span class="pt-name">Sofá Ipê</span></td><td><span class="pt-var">Módulo chaise</span></td><td><span class="pt-var" style="font-family:monospace">90×160×75</span></td><td><span class="pt-price">6.640,00</span></td><td><span class="pt-price">7.090,00</span></td><td><span class="pt-price">7.810,00</span></td><td><span class="pt-price">8.340,00</span></td><td><span class="pt-price">10.720,00</span></td><td><span class="badge badge-ok">OK</span></td></tr>
+              <tr><td><span class="pt-code">IPE-04</span></td><td><span class="pt-name">Sofá Ipê</span></td><td><span class="pt-var">Pufe do módulo</span></td><td><span class="pt-var" style="font-family:monospace">90×90×42</span></td><td><span class="pt-price">2.380,00</span></td><td><span class="pt-price">2.540,00</span></td><td><span class="pt-price">2.800,00</span></td><td><span class="pt-price">2.990,00</span></td><td><span class="pt-price">3.840,00</span></td><td><span class="badge badge-ok">OK</span></td></tr>
+              <tr><td><span class="pt-code">PER-01</span></td><td><span class="pt-name">Sofá Peroba</span></td><td><span class="pt-var">2 lugares</span></td><td><span class="pt-var" style="font-family:monospace">170×90×82</span></td><td><span class="pt-price">8.640,00</span></td><td><span class="pt-price">9.230,00</span></td><td><span class="pt-price">10.170,00</span></td><td><span class="pt-price">10.860,00</span></td><td><span class="pt-price">13.960,00</span></td><td><span class="badge badge-ok">OK</span></td></tr>
+              <tr><td><span class="pt-code">PER-02</span></td><td><span class="pt-name">Sofá Peroba</span></td><td><span class="pt-var">3 lugares</span></td><td><span class="pt-var" style="font-family:monospace">210×90×82</span></td><td><span class="pt-price">10.980,00</span></td><td><span class="pt-price">11.730,00</span></td><td><span class="pt-price">12.920,00</span></td><td><span class="pt-price">13.800,00</span></td><td><span class="pt-price">17.730,00</span></td><td><span class="badge badge-warn">Monitorar</span></td></tr>
+              <tr><td><span class="pt-code">SEI-01</span></td><td><span class="pt-name">Pufe Seixo</span></td><td><span class="pt-var">Redondo Ø 50</span></td><td><span class="pt-var" style="font-family:monospace">50×50×42</span></td><td><span class="pt-price">1.240,00</span></td><td><span class="pt-price">1.320,00</span></td><td><span class="pt-price">1.460,00</span></td><td><span class="pt-price">1.560,00</span></td><td><span class="pt-price">2.010,00</span></td><td><span class="badge badge-ok">OK</span></td></tr>
+              <tr><td><span class="pt-code">SEI-02</span></td><td><span class="pt-name">Pufe Seixo</span></td><td><span class="pt-var">Redondo Ø 70</span></td><td><span class="pt-var" style="font-family:monospace">70×70×42</span></td><td><span class="pt-price">1.690,00</span></td><td><span class="pt-price">1.800,00</span></td><td><span class="pt-price">1.990,00</span></td><td><span class="pt-price">2.120,00</span></td><td><span class="pt-price">2.730,00</span></td><td><span class="badge badge-ok">OK</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- MOVEIS TABLE -->
+      <div class="panel">
+        <div class="panel-h">
+          <div><div class="panel-title">Mesas, Cadeiras e Aparadores</div><div class="panel-sub">Preço por variação de material · R$ por unidade</div></div>
+          <div class="panel-action">14 itens</div>
+        </div>
+        <div class="table-scroll">
+          <table class="pt-table">
+            <thead><tr><th>Código</th><th>Produto</th><th>Variação / Material</th><th>Medidas (cm)</th><th class="right">Preço Unit.</th><th>Observação</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td><span class="pt-code">BAS-180</span></td><td><span class="pt-name">Mesa Basalto</span></td><td><span class="pt-var">Freijó</span></td><td><span class="pt-var" style="font-family:monospace">180×90×76</span></td><td><span class="pt-price">6.850,00</span></td><td></td><td><span class="badge badge-ok">OK</span></td></tr>
+              <tr><td><span class="pt-code">BAS-180</span></td><td><span class="pt-name">Mesa Basalto</span></td><td><span class="pt-var">Nogueira</span></td><td><span class="pt-var" style="font-family:monospace">180×90×76</span></td><td><span class="pt-price">7.320,00</span></td><td></td><td><span class="badge badge-ok">OK</span></td></tr>
+              <tr><td><span class="pt-code">BAS-180</span></td><td><span class="pt-name">Mesa Basalto</span></td><td><span class="pt-var">Laca off-white</span></td><td><span class="pt-var" style="font-family:monospace">180×90×76</span></td><td><span class="pt-price">6.240,00</span></td><td></td><td><span class="badge badge-ok">OK</span></td></tr>
+              <tr><td><span class="pt-code">BAS-220</span></td><td><span class="pt-name">Mesa Basalto</span></td><td><span class="pt-var">Freijó</span></td><td><span class="pt-var" style="font-family:monospace">220×100×76</span></td><td><span class="pt-price">8.190,00</span></td><td></td><td><span class="badge badge-ok">OK</span></td></tr>
+              <tr><td><span class="pt-code">BAS-220</span></td><td><span class="pt-name">Mesa Basalto</span></td><td><span class="pt-var">Nogueira</span></td><td><span class="pt-var" style="font-family:monospace">220×100×76</span></td><td><span class="pt-price">8.760,00</span></td><td></td><td><span class="badge badge-ok">OK</span></td></tr>
+              <tr><td><span class="pt-code">BAS-220</span></td><td><span class="pt-name">Mesa Basalto</span></td><td><span class="pt-var">Laca off-white</span></td><td><span class="pt-var" style="font-family:monospace">220×100×76</span></td><td><span class="pt-price">7.450,00</span></td><td></td><td><span class="badge badge-ok">OK</span></td></tr>
+              <tr><td><span class="pt-code">QUA-45</span></td><td><span class="pt-name">Mesa Lat. Quartzo</span></td><td><span class="pt-var">Mármore Branco</span></td><td><span class="pt-var" style="font-family:monospace">Ø 45×55</span></td><td><span class="pt-price">2.480,00</span></td><td></td><td><span class="badge badge-ok">OK</span></td></tr>
+              <tr><td><span class="pt-code">QUA-45</span></td><td><span class="pt-name">Mesa Lat. Quartzo</span></td><td><span class="pt-var">Mármore Marquina</span></td><td><span class="pt-var" style="font-family:monospace">Ø 45×55</span></td><td><span class="pt-price">2.690,00</span></td><td></td><td><span class="badge badge-ok">OK</span></td></tr>
+              <tr><td><span class="pt-code">QUA-45</span></td><td><span class="pt-name">Mesa Lat. Quartzo</span></td><td><span class="pt-var">Travertino</span></td><td><span class="pt-var" style="font-family:monospace">Ø 45×55</span></td><td><span class="pt-price">2.350,00</span></td><td><span style="font-size:9px;color:var(--red)">Fora de linha 31/03</span></td><td><span class="badge badge-info">Fora de linha</span></td></tr>
+              <tr><td><span class="pt-code">SAL-01</span></td><td><span class="pt-name">Cadeira Sálvia</span></td><td><span class="pt-var">Freijó · Grade 1</span></td><td><span class="pt-var" style="font-family:monospace">48×55×82</span></td><td><span class="pt-price">1.890,00</span></td><td></td><td><span class="badge badge-ok">OK</span></td></tr>
+              <tr><td><span class="pt-code">SAL-01</span></td><td><span class="pt-name">Cadeira Sálvia</span></td><td><span class="pt-var">Freijó · Grade 2</span></td><td><span class="pt-var" style="font-family:monospace">48×55×82</span></td><td><span class="pt-price">2.040,00</span></td><td></td><td><span class="badge badge-ok">OK</span></td></tr>
+              <tr><td><span class="pt-code">SAL-01</span></td><td><span class="pt-name">Cadeira Sálvia</span></td><td><span class="pt-var">Freijó · Couro</span></td><td><span class="pt-var" style="font-family:monospace">48×55×82</span></td><td><span class="pt-price">2.380,00</span></td><td></td><td><span class="badge badge-ok">OK</span></td></tr>
+              <tr><td><span class="pt-code">ALE-65</span></td><td><span class="pt-name">Banqueta Alecrim</span></td><td><span class="pt-var">Freijó · balcão 65cm</span></td><td><span class="pt-var" style="font-family:monospace">assento 65cm</span></td><td><span class="pt-price">1.390,00</span></td><td><span style="font-size:9px;color:var(--amber)">Promo até 31/01 · depois R$ 1.650</span></td><td><span class="badge badge-warn">Promoção</span></td></tr>
+              <tr><td><span class="pt-code">ARD-160</span></td><td><span class="pt-name">Aparador Ardósia</span></td><td><span class="pt-var">Freijó</span></td><td><span class="pt-var" style="font-family:monospace">160×45×80</span></td><td><span class="pt-price">5.980,00</span></td><td></td><td><span class="badge badge-ok">OK</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+  </div><!-- /content -->
+
+  <!-- FOOTER -->
+  <div class="content-footer">
+    <span>Painel Estratégico · Equipe de Vendas · 2027</span>
+    <span>·</span>
+    <a href="file:///Users/mcosta/.hermes/cache/scratch/novo_ambiente_case/tabela_precos_extraida.xlsx">↓ Planilha .xlsx</a>
+    <span>·</span>
+    <a href="file:///Users/mcosta/.hermes/cache/scratch/novo_ambiente_case/dashboard.html">Painel de Extração</a>
+    <span>·</span>
+    <a href="file:///Users/mcosta/.hermes/cache/scratch/novo_ambiente_case/apresentacao.html">Apresentação</a>
+  </div>
+
+</main>
+
+<script>
+/* ═══════════════════════════════════════════════════════
+   DADOS MENSAIS 2027
+═══════════════════════════════════════════════════════ */
+const MONTHS = ['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'];
+
+const DATA = {
+  JAN: {
+    meta: 850000, real: 920000, lucro: 294400, ticket: 11500,
+    pct: 108, status: 'over',
+    topProd: [
+      {code:'JAT-01', name:'Sofá Jatobá 2L', qty:12, rev:118440, delta:'+8%'},
+      {code:'IPE-02', name:'Sofá Ipê Central', qty:9, rev:43830, delta:'+12%'},
+      {code:'CAM-01', name:'Poltrona Cambará', qty:8, rev:34320, delta:'+5%'},
+      {code:'PER-01', name:'Sofá Peroba 2L', qty:7, rev:60480, delta:'+3%'},
+      {code:'BAS-180', name:'Mesa Basalto 180', qty:5, rev:34250, delta:'novo'},
+    ],
+    regioes: [
+      {nome:'São Paulo · SP', fat:368000, pct:40, delta:'+5%'},
+      {nome:'Rio de Janeiro · RJ', fat:230000, pct:25, delta:'+12%'},
+      {nome:'Belo Horizonte · MG', fat:138000, pct:15, delta:'-3%'},
+      {nome:'Nordeste', fat:92000, pct:10, delta:'+18%'},
+      {nome:'Sul', fat:92000, pct:10, delta:'+2%'},
+    ],
+    vendedores: [
+      {nome:'Ana Lima', fat:198000, meta:180000, pct:110, delta:'+10%'},
+      {nome:'Carlos Melo', fat:184000, meta:170000, pct:108, delta:'+8%'},
+      {nome:'Paula Reis', fat:172000, meta:175000, pct:98, delta:'-2%'},
+      {nome:'Marco Dias', fat:159000, meta:160000, pct:99, delta:'-1%'},
+      {nome:'Sofia Nunes', fat:134000, meta:130000, pct:103, delta:'+3%'},
+      {nome:'Thiago Alves', fat:73000, meta:80000, pct:91, delta:'-9%'},
+    ],
+    nota: 'Mês de abertura da tabela nº 27. Campanha de relançamento do Sofá Jatobá gerou +12% vs jan/26.',
+  },
+  FEV: {
+    meta: 780000, real: 710000, lucro: 213000, ticket: 10800,
+    pct: 91, status: 'under',
+    topProd: [
+      {code:'JAT-01', name:'Sofá Jatobá 2L', qty:9, rev:88830, delta:'-3%'},
+      {code:'ING-01', name:'Poltrona Ingá c/ braços', qty:11, rev:40590, delta:'+15%'},
+      {code:'SEI-01', name:'Pufe Seixo Ø50', qty:18, rev:22320, delta:'+22%'},
+      {code:'IPE-03', name:'Sofá Ipê Chaise', qty:5, rev:33200, delta:'+0%'},
+      {code:'ARO-01', name:'Chaise Aroeira', qty:4, rev:24480, delta:'-8%'},
+    ],
+    regioes: [
+      {nome:'São Paulo · SP', fat:284000, pct:40, delta:'-3%'},
+      {nome:'Rio de Janeiro · RJ', fat:177500, pct:25, delta:'-5%'},
+      {nome:'Belo Horizonte · MG', fat:106500, pct:15, delta:'-8%'},
+      {nome:'Nordeste', fat:71000, pct:10, delta:'+2%'},
+      {nome:'Sul', fat:71000, pct:10, delta:'-1%'},
+    ],
+    vendedores: [
+      {nome:'Ana Lima', fat:162000, meta:160000, pct:101, delta:'+1%'},
+      {nome:'Paula Reis', fat:154000, meta:155000, pct:99, delta:'-1%'},
+      {nome:'Carlos Melo', fat:138000, meta:150000, pct:92, delta:'-8%'},
+      {nome:'Marco Dias', fat:112000, meta:140000, pct:80, delta:'-20%'},
+      {nome:'Sofia Nunes', fat:96000, meta:105000, pct:91, delta:'-9%'},
+      {nome:'Thiago Alves', fat:48000, meta:65000, pct:74, delta:'-26%'},
+    ],
+    nota: 'Queda típica de fevereiro. Marco Dias em afastamento parcial. Pufes e poltronas com alta demanda (home office).',
+  },
+  MAR: {
+    meta: 920000, real: 1050000, lucro: 357000, ticket: 13200,
+    pct: 114, status: 'over',
+    topProd: [
+      {code:'JAT-03', name:'Sofá Jatobá c/ Chaise', qty:11, rev:192280, delta:'+28%'},
+      {code:'JAT-01', name:'Sofá Jatobá 2L', qty:14, rev:138180, delta:'+18%'},
+      {code:'BAS-220', name:'Mesa Basalto 220', qty:8, rev:65520, delta:'novo'},
+      {code:'CAM-01', name:'Poltrona Cambará', qty:10, rev:42900, delta:'+15%'},
+      {code:'IPE-01', name:'Sofá Ipê Canto', qty:6, rev:35880, delta:'+5%'},
+    ],
+    regioes: [
+      {nome:'São Paulo · SP', fat:420000, pct:40, delta:'+10%'},
+      {nome:'Rio de Janeiro · RJ', fat:262500, pct:25, delta:'+8%'},
+      {nome:'Belo Horizonte · MG', fat:157500, pct:15, delta:'+12%'},
+      {nome:'Nordeste', fat:105000, pct:10, delta:'+22%'},
+      {nome:'Sul', fat:105000, pct:10, delta:'+5%'},
+    ],
+    vendedores: [
+      {nome:'Ana Lima', fat:242000, meta:200000, pct:121, delta:'+21%'},
+      {nome:'Carlos Melo', fat:218000, meta:195000, pct:112, delta:'+12%'},
+      {nome:'Paula Reis', fat:196000, meta:190000, pct:103, delta:'+3%'},
+      {nome:'Marco Dias', fat:184000, meta:175000, pct:105, delta:'+5%'},
+      {nome:'Sofia Nunes', fat:148000, meta:135000, pct:110, delta:'+10%'},
+      {nome:'Thiago Alves', fat:62000, meta:70000, pct:89, delta:'-11%'},
+    ],
+    nota: 'Melhor março dos últimos 3 anos. Projeto corporativo em SP (10 poltronas + 8 mesas) puxou faturamento.',
+  },
+  ABR: {
+    meta: 870000, real: 830000, lucro: 249000, ticket: 11900,
+    pct: 95, status: 'under',
+    topProd: [
+      {code:'IPE-02', name:'Sofá Ipê Central', qty:11, rev:53570, delta:'+8%'},
+      {code:'PER-02', name:'Sofá Peroba 3L', qty:8, rev:87840, delta:'+5%'},
+      {code:'ING-02', name:'Poltrona Ingá s/ braços', qty:14, rev:44100, delta:'+12%'},
+      {code:'BAS-180', name:'Mesa Basalto 180', qty:7, rev:47950, delta:'+3%'},
+      {code:'SEI-02', name:'Pufe Seixo Ø70', qty:16, rev:27040, delta:'+18%'},
+    ],
+    regioes: [
+      {nome:'São Paulo · SP', fat:332000, pct:40, delta:'-5%'},
+      {nome:'Rio de Janeiro · RJ', fat:207500, pct:25, delta:'-3%'},
+      {nome:'Belo Horizonte · MG', fat:124500, pct:15, delta:'+2%'},
+      {nome:'Nordeste', fat:83000, pct:10, delta:'-2%'},
+      {nome:'Sul', fat:83000, pct:10, delta:'+1%'},
+    ],
+    vendedores: [
+      {nome:'Ana Lima', fat:198000, meta:195000, pct:102, delta:'+2%'},
+      {nome:'Carlos Melo', fat:174000, meta:180000, pct:97, delta:'-3%'},
+      {nome:'Paula Reis', fat:168000, meta:175000, pct:96, delta:'-4%'},
+      {nome:'Marco Dias', fat:154000, meta:160000, pct:96, delta:'-4%'},
+      {nome:'Sofia Nunes', fat:94000, meta:105000, pct:90, delta:'-10%'},
+      {nome:'Thiago Alves', fat:42000, meta:55000, pct:76, delta:'-24%'},
+    ],
+    nota: 'Semana Santa impactou a primeira quinzena. Modular Ipê e Poltronas Ingá com crescimento consistente.',
+  },
+  MAI: { meta:900000, real:960000, lucro:307200, ticket:12400, pct:107, status:'over',
+    topProd:[
+      {code:'JAT-01',name:'Sofá Jatobá 2L',qty:13,rev:128310,delta:'+10%'},
+      {code:'IPE-03',name:'Sofá Ipê Chaise',qty:9,rev:59760,delta:'+15%'},
+      {code:'CAM-01',name:'Poltrona Cambará',qty:12,rev:51480,delta:'+20%'},
+      {code:'ARO-01',name:'Chaise Aroeira',qty:8,rev:48960,delta:'+12%'},
+      {code:'BAS-220',name:'Mesa Basalto 220',qty:6,rev:49140,delta:'+5%'},
+    ],
+    regioes:[
+      {nome:'São Paulo · SP',fat:384000,pct:40,delta:'+8%'},
+      {nome:'Rio de Janeiro · RJ',fat:240000,pct:25,delta:'+12%'},
+      {nome:'Belo Horizonte · MG',fat:144000,pct:15,delta:'+5%'},
+      {nome:'Nordeste',fat:96000,pct:10,delta:'+18%'},
+      {nome:'Sul',fat:96000,pct:10,delta:'+3%'},
+    ],
+    vendedores:[
+      {nome:'Ana Lima',fat:220000,meta:200000,pct:110,delta:'+10%'},
+      {nome:'Carlos Melo',fat:198000,meta:185000,pct:107,delta:'+7%'},
+      {nome:'Paula Reis',fat:188000,meta:180000,pct:104,delta:'+4%'},
+      {nome:'Marco Dias',fat:168000,meta:165000,pct:102,delta:'+2%'},
+      {nome:'Sofia Nunes',fat:128000,meta:120000,pct:107,delta:'+7%'},
+      {nome:'Thiago Alves',fat:58000,meta:65000,pct:89,delta:'-11%'},
+    ],
+    nota:'Dia das Mães impulsionou poltronas e pufes. CAM-01 liderou no segmento gift corporativo.',
+  },
+  JUN: {meta:810000,real:780000,lucro:234000,ticket:11200,pct:96,status:'under',
+    topProd:[
+      {code:'PER-01',name:'Sofá Peroba 2L',qty:10,rev:86400,delta:'+2%'},
+      {code:'IPE-02',name:'Sofá Ipê Central',qty:12,rev:58440,delta:'+8%'},
+      {code:'ING-01',name:'Poltrona Ingá c/ braços',qty:15,rev:55350,delta:'+5%'},
+      {code:'SEI-01',name:'Pufe Seixo Ø50',qty:22,rev:27280,delta:'+10%'},
+      {code:'SAL-01',name:'Cadeira Sálvia',qty:18,rev:34020,delta:'novo'},
+    ],
+    regioes:[
+      {nome:'São Paulo · SP',fat:312000,pct:40,delta:'-2%'},
+      {nome:'Rio de Janeiro · RJ',fat:195000,pct:25,delta:'-4%'},
+      {nome:'Belo Horizonte · MG',fat:117000,pct:15,delta:'+1%'},
+      {nome:'Nordeste',fat:78000,pct:10,delta:'+5%'},
+      {nome:'Sul',fat:78000,pct:10,delta:'-1%'},
+    ],
+    vendedores:[
+      {nome:'Ana Lima',fat:184000,meta:175000,pct:105,delta:'+5%'},
+      {nome:'Paula Reis',fat:170000,meta:170000,pct:100,delta:'+0%'},
+      {nome:'Carlos Melo',fat:158000,meta:165000,pct:96,delta:'-4%'},
+      {nome:'Marco Dias',fat:142000,meta:155000,pct:92,delta:'-8%'},
+      {nome:'Sofia Nunes',fat:88000,meta:100000,pct:88,delta:'-12%'},
+      {nome:'Thiago Alves',fat:38000,meta:50000,pct:76,delta:'-24%'},
+    ],
+    nota:'Alta de juros afetou financiamentos. Cadeiras de jantar (SAL-01) com estreia promissora em projetos residenciais.',
+  },
+  JUL: {meta:850000,real:0,lucro:0,ticket:0,pct:0,status:'future',topProd:[],regioes:[],vendedores:[],nota:'Período ainda não iniciado.'},
+  AGO: {meta:880000,real:0,lucro:0,ticket:0,pct:0,status:'future',topProd:[],regioes:[],vendedores:[],nota:''},
+  SET: {meta:950000,real:0,lucro:0,ticket:0,pct:0,status:'future',topProd:[],regioes:[],vendedores:[],nota:''},
+  OUT: {meta:1000000,real:0,lucro:0,ticket:0,pct:0,status:'future',topProd:[],regioes:[],vendedores:[],nota:''},
+  NOV: {meta:1100000,real:0,lucro:0,ticket:0,pct:0,status:'future',topProd:[],regioes:[],vendedores:[],nota:''},
+  DEZ: {meta:1200000,real:0,lucro:0,ticket:0,pct:0,status:'future',topProd:[],regioes:[],vendedores:[],nota:''},
+};
+
+/* ═══ FORMAT ═══════════════════════════════════════════════════════ */
+function fmt(n){
+  if(!n) return '—';
+  if(n>=1000000) return 'R$ '+(n/1000000).toFixed(1).replace('.',',')+'M';
+  if(n>=1000) return 'R$ '+(n/1000).toFixed(0)+'K';
+  return 'R$ '+n.toLocaleString('pt-BR');
+}
+function fmtFull(n){
+  if(!n) return '—';
+  return 'R$ '+n.toLocaleString('pt-BR',{minimumFractionDigits:0,maximumFractionDigits:0});
+}
+
+/* ═══ VIEWS ════════════════════════════════════════════════════════ */
+let currentView = 'vendas';
+let currentMonth = 'JAN';
+
+function showView(v){
+  document.querySelectorAll('.view').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.sb-item').forEach(el=>el.classList.remove('active'));
+  document.getElementById('view-'+v).classList.add('active');
+  const map={vendas:0,benchmark:1,precos:2};
+  document.querySelectorAll('.sb-item')[map[v]]?.classList.add('active');
+  const titles={vendas:'Vendas Mensais',benchmark:'Benchmark da Concorrência',precos:'Tabela de Preços'};
+  document.getElementById('view-title').textContent=titles[v];
+  currentView=v;
+}
+
+/* ═══ TIMELINE ════════════════════════════════════════════════════ */
+function buildTimeline(){
+  const tl = document.getElementById('timeline');
+  tl.innerHTML = '';
+  MONTHS.forEach((m,i) => {
+    const d = DATA[m];
+    const isActive = m===currentMonth;
+    const cls = isActive?'month-btn active':'month-btn';
+    const dotCls = d.status==='future' ? 'month-dot future' :
+                   d.status==='under'  ? 'month-dot has-data alert' :
+                                          'month-dot has-data';
+    const kpiTxt = d.real ? fmt(d.real) : d.meta ? fmt(d.meta)+' (meta)' : '—';
+    const trend = d.real && d.pct ?
+      (d.pct>=100 ? `<span class="month-trend trend-up">▲${d.pct-100}%</span>` :
+                    `<span class="month-trend trend-dn">▼${100-d.pct}%</span>`) : '';
+    tl.innerHTML += `
+      <div class="${cls}" onclick="selectMonth('${m}')">
+        <div class="${dotCls}"></div>
+        <div class="month-label">${m}</div>
+        <div class="month-kpi">${kpiTxt}</div>
+        <div>${trend}</div>
+      </div>`;
+  });
+  buildTimelineAlerts();
+}
+
+function buildTimelineAlerts(){
+  const area = document.getElementById('timeline-alerts');
+  const alerts=[];
+  MONTHS.forEach(m=>{
+    const d=DATA[m];
+    if(d.status==='under'&&d.real>0) alerts.push(`<span class="t-alert-chip badge badge-alert">${m} abaixo da meta (${d.pct}%)</span>`);
+  });
+  if(alerts.length) area.innerHTML='<span style="font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gray-lt);margin-right:8px">Alertas:</span>'+alerts.join('');
+  else area.innerHTML='';
+}
+
+function selectMonth(m){
+  currentMonth=m;
+  buildTimeline();
+  renderMonthDetail(m);
+}
+
+/* ═══ MONTH DETAIL ════════════════════════════════════════════════ */
+function renderMonthDetail(m){
+  const d = DATA[m];
+  const area = document.getElementById('month-detail-area');
+
+  if(d.status==='future'){
+    area.innerHTML=`
+      <div class="panel" style="padding:32px;text-align:center;">
+        <div style="font-family:'Tajawal',sans-serif;font-size:24px;font-weight:700;color:var(--gray-lt);letter-spacing:2px;text-transform:uppercase">${m} 2027</div>
+        <div style="font-size:12px;color:var(--gray-lt);margin-top:8px;letter-spacing:.5px;text-transform:uppercase">Período não iniciado · Meta: ${fmtFull(d.meta)}</div>
+      </div>`;
+    return;
+  }
+
+  const pctClass = d.pct>=100?'over':'under';
+  const pctColor = d.pct>=100?'var(--green)':'var(--red)';
+  const pctBar = Math.min(d.pct,120);
+
+  // Top produtos HTML
+  const maxRev = d.topProd[0]?.rev||1;
+  const topProdRows = d.topProd.map((p,i)=>`
+    <tr>
+      <td><span class="rank-num ${i<3?'top':''}">${i+1}</span></td>
+      <td><span class="rank-code">${p.code}</span></td>
+      <td><div class="rank-name">${p.name}</div></td>
+      <td style="text-align:center"><span style="font-family:'Tajawal',sans-serif;font-size:12px;font-weight:500">${p.qty}</span></td>
+      <td class="rank-bar-cell"><div class="rank-bar"><div class="rank-bar-fill" style="width:${Math.round(p.rev/maxRev*100)}%"></div></div></td>
+      <td class="rank-val">${fmtFull(p.rev)}</td>
+      <td><span class="rank-delta ${p.delta.startsWith('+')?'trend-up':'trend-dn'}">${p.delta}</span></td>
+    </tr>`).join('');
+
+  // Regiões HTML
+  const maxFat = d.regioes[0]?.fat||1;
+  const regiaoRows = d.regioes.map(r=>`
+    <tr>
+      <td><div class="rank-name">${r.nome}</div></td>
+      <td class="rank-bar-cell" style="width:120px"><div class="rank-bar"><div class="rank-bar-fill" style="width:${Math.round(r.fat/maxFat*100)}%"></div></div></td>
+      <td class="rank-val">${fmtFull(r.fat)}</td>
+      <td><span style="font-size:10px;color:var(--gray-md)">${r.pct}%</span></td>
+      <td><span class="rank-delta ${r.delta.startsWith('+')?'trend-up':'trend-dn'}">${r.delta}</span></td>
+    </tr>`).join('');
+
+  // Vendedores HTML
+  const maxVend = d.vendedores[0]?.fat||1;
+  const vendRows = d.vendedores.map((v,i)=>`
+    <tr>
+      <td><span class="rank-num ${i<3?'top':''}">${i+1}</span></td>
+      <td><div class="rank-name">${v.nome}</div></td>
+      <td class="rank-bar-cell" style="width:100px"><div class="rank-bar"><div class="rank-bar-fill" style="width:${Math.round(v.fat/maxVend*100)}%;background:${v.pct>=100?'var(--green)':'var(--red)'}"></div></div></td>
+      <td class="rank-val">${fmtFull(v.fat)}</td>
+      <td><span style="font-size:10px;color:var(--gray-md)">${fmtFull(v.meta)}</span></td>
+      <td><span style="font-family:'Tajawal',sans-serif;font-size:11px;font-weight:700;color:${v.pct>=100?'var(--green)':'var(--red)'}">${v.pct}%</span></td>
+      <td><span class="rank-delta ${v.delta.startsWith('+')?'trend-up':'trend-dn'}">${v.delta}</span></td>
+    </tr>`).join('');
+
+  area.innerHTML=`
+    <!-- KPIs -->
+    <div class="kpi-row">
+      <div class="kpi">
+        <div class="kpi-label">Meta ${m}</div>
+        <div class="kpi-num">${fmt(d.meta)}</div>
+        <div class="kpi-sub">objetivo mensal</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Faturamento Real</div>
+        <div class="kpi-num" style="color:${pctColor}">${fmt(d.real)}</div>
+        <div class="kpi-sub"><span class="${pctClass==='over'?'up':'dn'}">${d.pct}% da meta</span></div>
+        <div class="kpi-bar"><div class="kpi-bar-fill ${pctClass}" style="width:${pctBar}%"></div></div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Lucro Estimado</div>
+        <div class="kpi-num" style="color:var(--green)">${fmt(d.lucro)}</div>
+        <div class="kpi-sub">${Math.round(d.lucro/d.real*100)}% de margem</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Ticket Médio</div>
+        <div class="kpi-num small">${fmt(d.ticket)}</div>
+        <div class="kpi-sub">por pedido</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Resultado vs Meta</div>
+        <div class="kpi-num" style="color:${pctColor}">${d.pct>100?'+':''}${d.pct-100}%</div>
+        <div class="kpi-sub">${d.pct>=100?'<span class="up">Meta atingida ✓</span>':'<span class="dn">Abaixo da meta</span>'}</div>
+      </div>
+    </div>
+
+    ${d.nota?`<div style="background:var(--white);border:1px solid var(--border);border-left:3px solid var(--black);padding:12px 18px;font-size:11px;color:var(--gray-dk)"><strong style="font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gray-lt)">Destaque do Mês · </strong>${d.nota}</div>`:''}
+
+    <!-- GRID 3 PAINÉIS -->
+    <div class="grid-3">
+
+      <!-- TOP PRODUTOS -->
+      <div class="panel">
+        <div class="panel-h">
+          <div class="panel-title">Top 5 Produtos</div>
+          <div class="panel-sub">${m} 2027</div>
+        </div>
+        <table class="rank-table">
+          <thead><tr>
+            <th>#</th><th>Cód</th><th>Produto</th><th style="text-align:center">Qtd</th>
+            <th class="rank-bar-cell"></th><th class="right">Faturamento</th><th class="right">vs mês ant.</th>
+          </tr></thead>
+          <tbody>${topProdRows}</tbody>
+        </table>
+      </div>
+
+      <!-- POR REGIÃO -->
+      <div class="panel">
+        <div class="panel-h">
+          <div class="panel-title">Por Região</div>
+          <div class="panel-sub">Faturamento ${m} 2027</div>
+        </div>
+        <table class="rank-table">
+          <thead><tr>
+            <th>Região</th><th></th><th class="right">Faturamento</th><th class="right">Share</th><th class="right">Delta</th>
+          </tr></thead>
+          <tbody>${regiaoRows}</tbody>
+        </table>
+      </div>
+
+      <!-- POR VENDEDOR -->
+      <div class="panel">
+        <div class="panel-h">
+          <div class="panel-title">Ranking Vendedores</div>
+          <div class="panel-sub">${m} 2027</div>
+        </div>
+        <table class="rank-table">
+          <thead><tr>
+            <th>#</th><th>Vendedor</th><th></th><th class="right">Real</th><th class="right">Meta</th><th class="right">%</th><th class="right">Delta</th>
+          </tr></thead>
+          <tbody>${vendRows}</tbody>
+        </table>
+      </div>
+    </div>`;
+}
+
+/* ═══ INIT ════════════════════════════════════════════════════════ */
+buildTimeline();
+renderMonthDetail('JAN');
+</script>
+</body>
+</html>
