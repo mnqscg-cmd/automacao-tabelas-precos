@@ -316,8 +316,8 @@ body{font-family:'Lato',sans-serif;background:var(--gray-bg);color:var(--black);
 <!-- SIDEBAR -->
 <aside class="sidebar">
   <div class="sb-logo" style="padding:16px 18px;border-bottom:1px solid var(--border);">
-    <img src="file:///Users/mcosta/Downloads/Screenshot 2026-12-25 at 17.31.51.png"
-         alt="Novo Ambiente" style="width:100%;max-height:48px;object-fit:contain;object-position:left;">
+    <img src="logo_na_transparent.png"
+         alt="Novo Ambiente" style="width:100%;max-height:52px;object-fit:contain;object-position:left;">
   </div>
 
   <div class="sb-sec">Principal</div>
@@ -368,7 +368,7 @@ body{font-family:'Lato',sans-serif;background:var(--gray-bg);color:var(--black);
     <div class="topbar-title"><span id="vtitle">Tabelas de Preço</span> · 2027</div>
     <div style="display:flex;gap:8px">
       <button class="btn" onclick="sv('upload')">+ Nova Tabela</button>
-      <a class="btn primary" href="file:///Users/mcosta/.hermes/cache/scratch/novo_ambiente_case/tabela_precos_extraida.xlsx">↓ Baixar .xlsx</a>
+      <a class="btn primary" href="tabela_precos_extraida.xlsx">↓ Baixar .xlsx</a>
     </div>
   </div>
 
@@ -491,7 +491,7 @@ body{font-family:'Lato',sans-serif;background:var(--gray-bg);color:var(--black);
                   <div style="display:flex;gap:8px">
                     <button class="btn primary" id="btn-review" style="flex:1;padding:9px" onclick="openReview()">👁 Revisar Alertas</button>
                     <button class="btn" style="padding:9px" onclick="resetPanel()">↺ Reenviar</button>
-                    <a class="btn" style="padding:9px;text-decoration:none" href="file:///Users/mcosta/.hermes/cache/scratch/novo_ambiente_case/tabela_precos_extraida.xlsx">↓ .xlsx</a>
+                    <a class="btn" style="padding:9px;text-decoration:none" href="tabela_precos_extraida.xlsx">↓ .xlsx</a>
                   </div>
                 </div>
 
@@ -801,11 +801,11 @@ body{font-family:'Lato',sans-serif;background:var(--gray-bg);color:var(--black);
   <div class="footer">
     <span>Fonte: tabela_precos.pdf · Oficina Modelo Móveis · Tabela nº 27 · 04/01/2027</span>
     <span>·</span>
-    <a href="file:///Users/mcosta/.hermes/cache/scratch/novo_ambiente_case/tabela_precos_extraida.xlsx">↓ Planilha .xlsx</a>
+    <a href="tabela_precos_extraida.xlsx">↓ Planilha .xlsx</a>
     <span>·</span>
-    <a href="file:///Users/mcosta/.hermes/cache/scratch/novo_ambiente_case/diagrama-arquitetura.html">Arquitetura</a>
+    <a href="diagrama-arquitetura.html">Arquitetura</a>
     <span>·</span>
-    <a href="file:///Users/mcosta/.hermes/cache/scratch/novo_ambiente_case/apresentacao.html">Apresentação</a>
+    <a href="apresentacao.html">Apresentação</a>
   </div>
 
 </main>
@@ -833,7 +833,7 @@ function sv(v){
   document.querySelectorAll('.view').forEach(el => el.classList.remove('active'));
   document.querySelectorAll('.sb-item').forEach(el => el.classList.remove('active'));
   document.getElementById('view-'+v).classList.add('active');
-  const idx = {upload:0,historico:4,precos:5,benchmark:6,fornecedores:9};
+  const idx = {upload:0, historico:1, precos:2, benchmark:3, fornecedores:4};
   document.querySelectorAll('.sb-item')[idx[v]]?.classList.add('active');
   document.getElementById('vtitle').textContent = viewTitles[v] || v;
   if(v === 'historico') buildTimeline();
@@ -1340,7 +1340,7 @@ function renderHistDetail(m){
     <div class="panel">
       <div class="panel-h">
         <div><div class="panel-title">Tabela Extraída · ${MONTH_PT[m]} 2027</div><div class="panel-sub">${s.itens} itens · dados reais do PDF</div></div>
-        <a class="panel-action" href="file:///Users/mcosta/.hermes/cache/scratch/novo_ambiente_case/tabela_precos_extraida.xlsx">↓ Baixar .xlsx</a>
+        <a class="panel-action" href="tabela_precos_extraida.xlsx">↓ Baixar .xlsx</a>
       </div>
       <div style="padding:14px 18px;font-size:11px;color:var(--gray-md)">
         Estofados com Grade 1 de R$ 1.240 (Pufe Seixo Ø50) a R$ 17.480 (Sofá Jatobá com chaise).
@@ -1349,7 +1349,7 @@ function renderHistDetail(m){
       </div>
       <div style="padding:0 18px 14px;display:flex;gap:8px">
         <button class="btn primary" onclick="sv('precos')">Ver Tabela Completa</button>
-        <a class="btn" href="file:///Users/mcosta/.hermes/cache/scratch/novo_ambiente_case/tabela_precos_extraida.xlsx">↓ Baixar .xlsx</a>
+        <a class="btn" href="tabela_precos_extraida.xlsx">↓ Baixar .xlsx</a>
       </div>
     </div>`;
 }

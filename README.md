@@ -53,13 +53,12 @@ flowchart LR
 | `Claude / GPT-4o` | Parsing semântico de layouts irregulares |
 | `openpyxl` | Geração da planilha .xlsx estruturada |
 | `Python + regex` | Validação por regras de negócio |
+| `Streamlit` | Interface web de upload e revisão |
 | `n8n / Zapier` | Orquestração do pipeline (monitor de e-mail) |
 
 ---
 
 ## Impacto Estimado
-
-Estimativas baseadas no processo descrito no case (a ser confirmado no discovery):
 
 | Métrica | Hoje (manual) | Com automação | Ganho |
 |---|---|---|---|
@@ -70,16 +69,13 @@ Estimativas baseadas no processo descrito no case (a ser confirmado no discovery
 
 ---
 
-## Protótipo Funcional
-
-O script `prototipo.py` lê o PDF de exemplo e gera a planilha estruturada:
+## Resultado Real do Protótipo
 
 ```bash
-pip install pdfplumber openpyxl
+pip install -r requirements.txt
 python prototipo.py tabela_precos.pdf tabela_precos_extraida.xlsx
 ```
 
-**Resultado na saída:**
 ```
 Lendo: tabela_precos.pdf
   Estofados extraídos:         15
@@ -93,29 +89,45 @@ Alertas de validação (revisão humana recomendada):
 Planilha salva em: tabela_precos_extraida.xlsx
 ```
 
-O protótipo já detectou um erro real no PDF de exemplo: `JAT-02` (Sofá Jatobá 3 lugares) tem Grade 2 com valor `R$ 1.389,00`, inconsistente com Grade 1 de `R$ 12.950,00`. Provável erro do fornecedor. O item foi sinalizado automaticamente na coluna Observações da planilha.
+O protótipo detectou um erro real no PDF: `JAT-02` tem Grade 2 = R$ 1.389,00, inconsistente com Grade 1 = R$ 12.950,00. Sinalizado automaticamente para revisão humana.
+
+---
+
+## Interface Streamlit
+
+```bash
+streamlit run app.py
+# Acesse: http://localhost:8501
+```
+
+Para publicar: [share.streamlit.io](https://share.streamlit.io) → conectar este repositório → apontar `app.py`.
 
 ---
 
 ## Tratamento de Erros e Segurança (LGPD)
 
-- **Errata declarada:** o protótipo lê a seção "Correções desta edição" do próprio PDF e aplica as correções automaticamente, registrando na coluna Observações.
-- **Validação de consistência:** grades de preço devem ser crescentes. Qualquer inversão gera alerta automático e envia para fila de revisão humana.
-- **LGPD:** dados de preço não são dados pessoais, mas o pipeline prevê mascaramento do CNPJ do fornecedor antes de enviar texto ao LLM externo.
-- **Auditoria:** cada alteração de preço no sistema carrega timestamp, fonte (qual PDF) e, se houver revisão humana, o ID do aprovador.
-- **Fallback:** qualquer PDF que o pipeline não consiga processar com confiança é roteado para revisão humana — nunca descartado silenciosamente.
+- **Errata declarada:** seção "Correções desta edição" do PDF é lida e aplicada automaticamente.
+- **Validação de consistência:** grades de preço crescentes obrigatórias — inversão gera alerta.
+- **LGPD:** CNPJ do fornecedor mascarado antes de enviar ao LLM externo.
+- **Auditoria:** cada alteração carrega timestamp, fonte (PDF) e ID do aprovador.
+- **Fallback:** PDF não processável com confiança → revisão humana, nunca descartado.
 
 ---
 
 ## Arquivos
 
 ```
-├── prototipo.py                  # Script de extração e geração de planilha
+├── prototipo.py                  # Pipeline CLI: pdfplumber → extração → validação → .xlsx
+├── app.py                        # Interface Streamlit: upload, processamento, download
+├── requirements.txt              # Dependências Python
 ├── tabela_precos.pdf             # PDF de exemplo (Oficina Modelo Móveis — fictício)
-├── tabela_precos_extraida.xlsx   # Saída gerada pelo protótipo
-├── diagrama-arquitetura.html     # Diagrama SVG do pipeline (abre no browser)
-├── apresentacao.html             # Apresentação de 10 slides (abre no browser)
+├── tabela_precos_extraida.xlsx   # Saída gerada pelo protótipo (29 itens, 3 abas)
+├── painel-estrategico.html       # Painel estratégico completo (upload, revisão, benchmark, fornecedores)
+├── dashboard.html                # Dashboard de extração com DS Novo Ambiente
+├── diagrama-arquitetura.html     # Diagrama SVG do pipeline
+├── apresentacao.html             # Apresentação de 10 slides
 ├── discovery.md                  # Roteiro de discovery: stakeholders e métricas
+├── email-recrutador.md           # Template de e-mail para o recrutador
 └── README.md                     # Este arquivo
 ```
 
@@ -123,32 +135,33 @@ O protótipo já detectou um erro real no PDF de exemplo: `JAT-02` (Sofá Jatob�
 
 ## Como Rodar
 
-**Requisitos:** Python 3.9+
-
 ```bash
-# Instalar dependências
-pip install pdfplumber openpyxl
+# Dependências
+pip install -r requirements.txt
 
-# Rodar o protótipo
+# CLI — extrai o PDF e gera planilha
 python prototipo.py tabela_precos.pdf tabela_precos_extraida.xlsx
 
-# Abrir apresentação
-open apresentacao.html
+# Interface web
+streamlit run app.py
 
-# Abrir diagrama de arquitetura
+# Abrir os materiais visuais (macOS)
+open painel-estrategico.html
+open apresentacao.html
 open diagrama-arquitetura.html
+open dashboard.html
 ```
 
 ---
 
 ## Próximos Passos para Produção
 
-1. **Sem. 1:** Discovery — entrevistar stakeholders, coletar PDFs reais, mapear sistema de destino
-2. **Sem. 2:** Expandir protótipo com LLM para layouts desconhecidos + critérios de fila humana
-3. **Sem. 3:** Interface de revisão humana (Streamlit ou planilha compartilhada)
+1. **Sem. 1:** Discovery — stakeholders, PDFs reais, mapeamento do sistema de destino
+2. **Sem. 2:** LLM para layouts desconhecidos + critérios de fila humana
+3. **Sem. 3:** Interface de revisão humana (prototipada em `painel-estrategico.html`)
 4. **Sem. 4:** Integração com ERP + piloto paralelo ao processo manual
 
 ---
 
-> Documento fictício. Dados do PDF de exemplo não correspondem a nenhum fornecedor real.
+> PDF de exemplo fictício — não corresponde a nenhum fornecedor real.  
 > Case prático da Novo Ambiente · Dezembro 2026
