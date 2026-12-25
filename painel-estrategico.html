@@ -200,9 +200,98 @@ body{font-family:'Lato',sans-serif;background:var(--gray-bg);color:var(--black);
 
 /* ══ SECTION LABEL ══ */
 .sec-label{font-family:'Tajawal',sans-serif;font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gray-lt);}
+
+/* ══ LOGIN OVERLAY ══ */
+#login-overlay{position:fixed;inset:0;background:var(--black);z-index:9999;display:flex;align-items:center;justify-content:center;}
+.login-box{background:var(--white);padding:48px 44px;width:360px;display:flex;flex-direction:column;gap:16px;}
+.login-logo-txt{font-family:'Tajawal',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:8px;}
+.login-title{font-family:'Tajawal',sans-serif;font-size:22px;font-weight:700;line-height:1.2;margin-bottom:4px;}
+.login-sub{font-size:11px;color:var(--gray-md);margin-bottom:8px;}
+.login-label{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gray-lt);margin-bottom:4px;}
+.login-input{width:100%;border:1px solid var(--border);padding:10px 12px;font-family:'Lato',sans-serif;font-size:13px;color:var(--black);outline:none;transition:border-color .15s;}
+.login-input:focus{border-color:var(--black);}
+.login-error{font-size:11px;color:var(--red);min-height:16px;}
+.login-btn{background:var(--black);color:var(--white);border:none;padding:12px;font-family:'Tajawal',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:opacity .15s;}
+.login-btn:hover{opacity:.85;}
+.login-hint{font-size:9px;color:var(--gray-lt);text-align:center;line-height:1.5;}
+
+/* ══ USER PILL (sidebar) ══ */
+.user-pill{display:flex;align-items:center;gap:8px;padding:12px 18px;border-top:1px solid var(--border);margin-top:auto;}
+.user-avatar{width:28px;height:28px;background:var(--black);color:var(--white);display:flex;align-items:center;justify-content:center;font-family:'Tajawal',sans-serif;font-size:11px;font-weight:700;flex-shrink:0;}
+.user-name{font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--black);}
+.user-role{font-size:9px;color:var(--gray-md);}
+.user-logout{font-size:9px;color:var(--gray-lt);cursor:pointer;margin-left:auto;}
+.user-logout:hover{color:var(--black);}
+
+/* ══ REVISÃO HUMANA ══ */
+.review-panel{background:var(--white);border:1px solid var(--border);}
+.review-item{padding:16px 20px;border-bottom:1px solid var(--border2);}
+.review-item:last-child{border-bottom:none;}
+.review-item-header{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.review-code{font-family:monospace;font-size:10px;font-weight:700;color:var(--gray-md);padding:2px 6px;border:1px solid var(--border);}
+.review-name{font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:.4px;color:var(--black);flex:1;}
+.review-field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;}
+.review-field label{font-size:8px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gray-lt);display:block;margin-bottom:4px;}
+.review-original{padding:8px 10px;background:var(--red-bg);border:1px solid #F0C0C0;font-family:'Tajawal',sans-serif;font-size:12px;font-weight:700;color:var(--red);text-decoration:line-through;}
+.review-input{width:100%;padding:8px 10px;border:1px solid var(--black);font-family:'Tajawal',sans-serif;font-size:12px;font-weight:700;color:var(--black);outline:none;}
+.review-input:focus{border-color:var(--black);box-shadow:0 0 0 2px rgba(0,0,0,.08);}
+.review-reason{width:100%;padding:8px 10px;border:1px solid var(--border);font-family:'Lato',sans-serif;font-size:12px;color:var(--black);outline:none;resize:none;}
+.review-reason:focus{border-color:var(--black);}
+.review-actions{display:flex;gap:8px;}
+.btn-approve{background:var(--green);color:var(--white);border:none;padding:7px 16px;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;}
+.btn-reject{background:var(--white);color:var(--red);border:1px solid var(--red);padding:7px 16px;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;}
+.review-done{display:flex;align-items:center;gap:8px;padding:12px 16px;background:var(--green-bg);border:1px solid #B8D4B0;}
+
+/* ══ STATUS TRACKER ══ */
+.status-track{display:flex;align-items:center;gap:0;padding:16px 20px;}
+.st-step{display:flex;align-items:center;gap:6px;flex:1;}
+.st-dot{width:10px;height:10px;border-radius:0;background:var(--border);flex-shrink:0;}
+.st-dot.done{background:var(--green);}
+.st-dot.active{background:var(--black);}
+.st-dot.warn{background:var(--red);}
+.st-label{font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--gray-lt);}
+.st-step.done .st-label{color:var(--green);}
+.st-step.active .st-label{color:var(--black);}
+.st-step.warn .st-label{color:var(--red);}
+.st-line{flex:1;height:1px;background:var(--border);margin:0 8px;}
+.st-line.done{background:var(--green);}
+
+/* ══ PUBLISH CTA ══ */
+.publish-cta{background:var(--black);color:var(--white);padding:20px 24px;display:flex;align-items:center;justify-content:space-between;}
+.publish-cta-text{font-family:'Tajawal',sans-serif;font-size:14px;font-weight:700;letter-spacing:.5px;}
+.publish-cta-sub{font-size:11px;color:rgba(255,255,255,.6);margin-top:3px;}
+.btn-publish{background:var(--white);color:var(--black);border:none;padding:10px 24px;font-family:'Tajawal',sans-serif;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;}
+.btn-publish:hover{background:var(--gray-bg);}
 </style>
 </head>
 <body>
+
+<!-- LOGIN OVERLAY -->
+<div id="login-overlay">
+  <div class="login-box">
+    <div>
+      <div class="login-logo-txt">Novo Ambiente</div>
+      <div class="login-title">Painel Estratégico</div>
+      <div class="login-sub">Acesso restrito à equipe comercial</div>
+    </div>
+    <div>
+      <div class="login-label">Usuário</div>
+      <input class="login-input" type="text" id="login-user" placeholder="seu usuário" autocomplete="username"
+        onkeydown="if(event.key==='Enter')document.getElementById('login-pass').focus()">
+    </div>
+    <div>
+      <div class="login-label">Senha</div>
+      <input class="login-input" type="password" id="login-pass" placeholder="••••••••" autocomplete="current-password"
+        onkeydown="if(event.key==='Enter')doLogin()">
+    </div>
+    <div class="login-error" id="login-error"></div>
+    <button class="login-btn" onclick="doLogin()">Entrar</button>
+    <div class="login-hint">
+      Demo: <strong>revisor</strong> / <strong>NA2027</strong><br>
+      ou <strong>gestor</strong> / <strong>GESTOR2027</strong>
+    </div>
+  </div>
+</div>
 
 <!-- SIDEBAR -->
 <aside class="sidebar">
@@ -251,10 +340,13 @@ body{font-family:'Lato',sans-serif;background:var(--gray-bg);color:var(--black);
     </div>
   </div>
 
-  <div class="sb-foot">
-    <strong style="color:var(--gray-md)">Oficina Modelo Móveis</strong><br>
-    Tabela nº 27 · vigência 04/01/2027<br>
-    Fonte: tabela_precos.pdf
+  <div class="user-pill" id="user-pill">
+    <div class="user-avatar" id="user-avatar">?</div>
+    <div>
+      <div class="user-name" id="user-name">—</div>
+      <div class="user-role" id="user-role">—</div>
+    </div>
+    <span class="user-logout" onclick="doLogout()">Sair</span>
   </div>
 </aside>
 
@@ -372,8 +464,20 @@ body{font-family:'Lato',sans-serif;background:var(--gray-bg);color:var(--black);
                     <div class="res-card"><div class="res-label">Alertas</div><div class="res-num" id="r-alerts" style="color:var(--red)">—</div></div>
                     <div class="res-card"><div class="res-label">Correções</div><div class="res-num" id="r-fixes" style="color:var(--green)">—</div></div>
                   </div>
+                  <!-- Status tracker -->
+                  <div class="panel" style="margin-bottom:12px">
+                    <div class="status-track" id="status-track">
+                      <div class="st-step done" id="st-extraido"><div class="st-dot done"></div><div class="st-label">Extraído</div></div>
+                      <div class="st-line" id="st-line1"></div>
+                      <div class="st-step active" id="st-revisao"><div class="st-dot active"></div><div class="st-label">Aguardando revisão</div></div>
+                      <div class="st-line" id="st-line2"></div>
+                      <div class="st-step" id="st-aprovado"><div class="st-dot"></div><div class="st-label">Aprovado</div></div>
+                      <div class="st-line" id="st-line3"></div>
+                      <div class="st-step" id="st-publicado"><div class="st-dot"></div><div class="st-label">Publicado</div></div>
+                    </div>
+                  </div>
                   <div style="display:flex;gap:8px">
-                    <button class="btn primary" style="flex:1;padding:9px" onclick="confirmPublish()">✓ Confirmar e Publicar</button>
+                    <button class="btn primary" id="btn-review" style="flex:1;padding:9px" onclick="openReview()">👁 Revisar Alertas</button>
                     <button class="btn" style="padding:9px" onclick="resetPanel()">↺ Reenviar</button>
                     <a class="btn" style="padding:9px;text-decoration:none" href="file:///Users/mcosta/.hermes/cache/scratch/novo_ambiente_case/tabela_precos_extraida.xlsx">↓ .xlsx</a>
                   </div>
@@ -400,6 +504,29 @@ body{font-family:'Lato',sans-serif;background:var(--gray-bg);color:var(--black);
         </div>
       </div>
 
+    </div>
+
+    <!-- PAINEL DE REVISÃO HUMANA -->
+    <div id="review-panel-wrap" style="display:none">
+      <div class="review-panel">
+        <div class="panel-h">
+          <div>
+            <div class="panel-title">Revisão Humana · Itens Sinalizados</div>
+            <div class="panel-sub" id="review-panel-sub">Apenas itens com alertas precisam de revisão antes da publicação</div>
+          </div>
+          <button class="btn" onclick="document.getElementById('review-panel-wrap').style.display='none'">✕</button>
+        </div>
+        <div id="review-items-container"></div>
+        <div id="approve-panel" style="display:none">
+          <div class="publish-cta">
+            <div>
+              <div class="publish-cta-text" id="approve-title">Todos os itens revisados</div>
+              <div class="publish-cta-sub" id="approve-sub">Aprovação final antes de circular para a equipe</div>
+            </div>
+            <button class="btn-publish" onclick="finalApprove()">✓ Aprovar e Publicar para a Equipe</button>
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- ══════════════════════════════════════════════════════════════
@@ -680,7 +807,7 @@ function openMonth(m){
     dz.classList.add('has-file');
     document.getElementById('dz-icon').textContent = '📋';
     document.getElementById('dz-title').textContent = s.file;
-    document.getElementById('dz-sub').textContent = `Enviado em ${s.date} · clique para substituir`;
+    document.getElementById('dz-sub').textContent = `Enviado em ${s.date} · envie as novas tabelas de preços dos fornecedores para atualização imediata`;
     document.getElementById('btn-process').style.display = 'flex';
     showResult(s.itens, s.alertas, s.fixes, m);
   }
@@ -743,6 +870,203 @@ function runProcess(){
     }
     showResult(29, 1, 1, selectedMonth);
   }, 3300);
+}
+
+/* ═══ AUTENTICAÇÃO ════════════════════════════════════════════════ */
+const USERS = {
+  'revisor': {pass:'NA2027',    name:'Revisor Comercial', role:'Revisor',initials:'RC'},
+  'gestor':  {pass:'GESTOR2027',name:'Gestor de Compras',  role:'Gestor', initials:'GC'},
+};
+let currentUser = null;
+let reviewDecisions = {}; // {itemId: 'approved'|'rejected', correctedValue, reason}
+
+function doLogin(){
+  const u = document.getElementById('login-user').value.trim().toLowerCase();
+  const p = document.getElementById('login-pass').value;
+  const err = document.getElementById('login-error');
+  if(!USERS[u] || USERS[u].pass !== p){
+    err.textContent = 'Usuário ou senha incorretos.';
+    document.getElementById('login-pass').value = '';
+    return;
+  }
+  currentUser = {...USERS[u], username: u};
+  document.getElementById('login-overlay').style.display = 'none';
+  document.getElementById('user-name').textContent = currentUser.name;
+  document.getElementById('user-role').textContent = currentUser.role;
+  document.getElementById('user-avatar').textContent = currentUser.initials;
+  err.textContent = '';
+  buildGrid();
+  openMonth('JAN'); // abre janeiro automaticamente para o usuário
+}
+
+function doLogout(){
+  currentUser = null;
+  reviewDecisions = {};
+  document.getElementById('login-overlay').style.display = 'flex';
+  document.getElementById('login-user').value = '';
+  document.getElementById('login-pass').value = '';
+  document.getElementById('month-panel').style.display = 'none';
+  document.getElementById('review-panel-wrap').style.display = 'none';
+}
+
+/* ═══ REVISÃO HUMANA ══════════════════════════════════════════════ */
+// Itens sinalizados com alerta (somente estes são editáveis)
+const ALERT_ITEMS = [
+  {
+    id: 'JAT-02-G2',
+    code: 'JAT-02',
+    name: 'Sofá Jatobá 3 lugares',
+    campo: 'Grade 2',
+    valorOriginal: '1.389,00',
+    valorSugerido: '13.890,00',
+    descricao: 'Grade 2 (R$1.389,00) é menor que Grade 1 (R$12.950,00). Provável dígito faltando — valor sugerido: R$13.890,00.',
+  },
+];
+
+function openReview(){
+  if(!currentUser){
+    alert('Faça login para acessar a revisão.'); return;
+  }
+  const wrap = document.getElementById('review-panel-wrap');
+  wrap.style.display = 'block';
+  wrap.scrollIntoView({behavior:'smooth', block:'nearest'});
+  renderReviewItems();
+}
+
+function renderReviewItems(){
+  const container = document.getElementById('review-items-container');
+  container.innerHTML = ALERT_ITEMS.map(item => {
+    const dec = reviewDecisions[item.id];
+    if(dec){
+      // Item já revisado
+      return `<div class="review-done">
+        <span style="font-size:16px">${dec.action === 'approved' ? '✓' : '✕'}</span>
+        <div>
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px">
+            <span class="review-code">${item.code}</span> ${item.name} · ${item.campo}
+          </div>
+          <div style="font-size:11px;color:var(--gray-dk);margin-top:3px">
+            ${dec.action === 'approved'
+              ? `Corrigido para <strong>R$ ${dec.value}</strong> · "${dec.reason}" · por ${currentUser.name}`
+              : `Rejeitado · "${dec.reason}" · por ${currentUser.name}`}
+          </div>
+        </div>
+        <button class="btn" style="margin-left:auto;padding:4px 10px;font-size:9px" onclick="undoReview('${item.id}')">Desfazer</button>
+      </div>`;
+    }
+    return `<div class="review-item" id="ri-${item.id}">
+      <div class="review-item-header">
+        <span class="review-code">${item.code}</span>
+        <span class="review-name">${item.name}</span>
+        <span class="badge badge-alert">${item.campo}</span>
+      </div>
+      <div style="font-size:11px;color:var(--gray-dk);margin-bottom:12px;padding:10px 12px;background:var(--red-bg);border-left:3px solid var(--red)">
+        ${item.descricao}
+      </div>
+      <div class="review-field-row">
+        <div class="review-field">
+          <label>Valor original (suspeito)</label>
+          <div class="review-original">R$ ${item.valorOriginal}</div>
+        </div>
+        <div class="review-field">
+          <label>Valor correto</label>
+          <input class="review-input" id="rv-${item.id}" type="text" value="${item.valorSugerido}" placeholder="Ex: 13.890,00">
+        </div>
+      </div>
+      <div style="margin-bottom:10px">
+        <div class="review-field">
+          <label>Justificativa</label>
+          <textarea class="review-reason" id="rr-${item.id}" rows="2" placeholder="Ex: Confirmado com fornecedor por e-mail em 05/01/2027"></textarea>
+        </div>
+      </div>
+      <div class="review-actions">
+        <button class="btn-approve" onclick="approveItem('${item.id}')">✓ Aprovar correção</button>
+        <button class="btn-reject" onclick="rejectItem('${item.id}')">✕ Manter original / Rejeitar</button>
+      </div>
+    </div>`;
+  }).join('');
+  checkAllReviewed();
+}
+
+function approveItem(id){
+  const val = document.getElementById('rv-'+id)?.value?.trim();
+  const reason = document.getElementById('rr-'+id)?.value?.trim();
+  if(!val){ alert('Informe o valor correto antes de aprovar.'); return; }
+  if(!reason){ alert('Informe a justificativa antes de aprovar.'); return; }
+  reviewDecisions[id] = {action:'approved', value:val, reason};
+  renderReviewItems();
+  updateStatusTracker('aprovado');
+}
+
+function rejectItem(id){
+  const reason = document.getElementById('rr-'+id)?.value?.trim();
+  if(!reason){ alert('Informe a justificativa antes de rejeitar.'); return; }
+  reviewDecisions[id] = {action:'rejected', value:null, reason};
+  renderReviewItems();
+  updateStatusTracker('aprovado');
+}
+
+function undoReview(id){
+  delete reviewDecisions[id];
+  renderReviewItems();
+  updateStatusTracker('revisao');
+}
+
+function checkAllReviewed(){
+  const allDone = ALERT_ITEMS.every(item => reviewDecisions[item.id]);
+  const ap = document.getElementById('approve-panel');
+  if(allDone){
+    ap.style.display = 'block';
+    ap.scrollIntoView({behavior:'smooth', block:'nearest'});
+    updateStatusTracker('aprovado');
+  } else {
+    ap.style.display = 'none';
+  }
+}
+
+function finalApprove(){
+  if(!currentUser){ alert('Faça login para aprovar.'); return; }
+  updateStatusTracker('publicado');
+  document.getElementById('approve-panel').innerHTML = `
+    <div class="publish-cta" style="background:var(--green)">
+      <div>
+        <div class="publish-cta-text">✓ Tabela publicada para a equipe</div>
+        <div class="publish-cta-sub">Aprovado por ${currentUser.name} · ${new Date().toLocaleString('pt-BR')}</div>
+      </div>
+      <span style="font-size:12px;color:rgba(255,255,255,.7);letter-spacing:1px;text-transform:uppercase">Publicado</span>
+    </div>`;
+  if(selectedMonth) STATE[selectedMonth].reviewStatus = 'publicado';
+  buildGrid();
+}
+
+function updateStatusTracker(stage){
+  const stages = ['extraido','revisao','aprovado','publicado'];
+  const lines = ['st-line1','st-line2','st-line3'];
+  const stageIdx = {extraido:0, revisao:1, aprovado:2, publicado:3};
+  const idx = stageIdx[stage] ?? 1;
+  stages.forEach((s, i) => {
+    const el = document.getElementById('st-'+s);
+    if(!el) return;
+    const dot = el.querySelector('.st-dot');
+    if(i < idx){ el.className='st-step done'; dot.className='st-dot done'; }
+    else if(i === idx){ el.className='st-step active'; dot.className='st-dot active'; }
+    else { el.className='st-step'; dot.className='st-dot'; }
+  });
+  lines.forEach((l,i) => {
+    const el = document.getElementById(l);
+    if(el) el.className = 'st-line' + (i < idx ? ' done' : '');
+  });
+  // Atualiza botão de revisão
+  const btnR = document.getElementById('btn-review');
+  if(btnR){
+    if(stage === 'aprovado' || stage === 'publicado'){
+      btnR.textContent = '✓ Revisão concluída';
+      btnR.style.background = 'var(--green)';
+    } else {
+      btnR.textContent = '👁 Revisar Alertas';
+      btnR.style.background = '';
+    }
+  }
 }
 
 /* ═══ TABELA REAL — 29 itens extraídos do tabela_precos.pdf ══════ */
