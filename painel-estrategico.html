@@ -197,6 +197,53 @@ body{font-family:'Lato',sans-serif;background:var(--gray-bg);color:var(--black);
 .content-footer a:hover{color:var(--black);}
 
 /* ══ SCROLLABLE TABLE WRAPPER ══ */
+/* ══ UPLOAD MODULE ══ */
+.upload-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+.um-card{background:var(--white);border:1px solid var(--border);padding:16px 18px;cursor:pointer;transition:border-color .15s,box-shadow .15s;position:relative;}
+.um-card:hover{border-color:var(--black);}
+.um-card.selected{border:2px solid var(--black);}
+.um-card.uploaded{border-left:3px solid var(--green);}
+.um-card.alert-file{border-left:3px solid var(--red);}
+.um-card.future{opacity:.55;}
+.um-label{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gray-lt);margin-bottom:4px;}
+.um-month{font-family:'Tajawal',sans-serif;font-size:24px;font-weight:700;color:var(--black);line-height:1;}
+.um-file{font-size:9px;color:var(--gray-md);letter-spacing:.3px;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.um-stats{display:flex;gap:14px;margin-top:10px;}
+.um-stat{font-size:8px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--gray-lt);}
+.um-stat span{font-family:'Tajawal',sans-serif;font-size:14px;font-weight:700;color:var(--black);display:block;margin-top:1px;}
+.um-stat span.red{color:var(--red);}
+.um-add{position:absolute;top:12px;right:14px;font-size:18px;color:var(--border);font-weight:300;line-height:1;}
+.um-card:hover .um-add{color:var(--gray-md);}
+.um-card.uploaded .um-add{color:var(--green);font-size:13px;font-weight:700;}
+/* dropzone */
+.dropzone{border:2px dashed var(--border);padding:44px 28px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;cursor:pointer;transition:border-color .15s,background .15s;background:var(--white);text-align:center;}
+.dropzone:hover,.dropzone.dragover{border-color:var(--black);background:#FAFAFA;}
+.dropzone.has-file{border-style:solid;border-color:var(--black);}
+.dropzone-icon{font-size:32px;line-height:1;}
+.dropzone-title{font-family:'Tajawal',sans-serif;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--black);}
+.dropzone-sub{font-size:11px;color:var(--gray-md);}
+/* progress */
+.prog-wrap{height:3px;background:var(--border);overflow:hidden;position:relative;}
+.prog-fill{height:100%;background:var(--black);width:0%;transition:width .4s;}
+@keyframes indeterminate{0%{left:-40%;width:40%;}100%{left:100%;width:40%;}}
+.prog-fill.running{position:absolute;animation:indeterminate 1s linear infinite;}
+/* result mini-cards */
+.result-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;}
+.res-card{background:var(--white);border:1px solid var(--border);padding:12px 14px;}
+.res-label{font-size:8px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gray-lt);margin-bottom:4px;}
+.res-num{font-family:'Tajawal',sans-serif;font-size:24px;font-weight:700;line-height:1;}
+/* extracted mini-table */
+.ext-table{width:100%;border-collapse:collapse;font-size:10px;}
+.ext-table th{font-size:7px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--gray-lt);padding:6px 10px;text-align:left;border-bottom:1px solid var(--border);}
+.ext-table th.r{text-align:right;}
+.ext-table td{padding:7px 10px;border-bottom:1px solid var(--border2);vertical-align:middle;}
+.ext-table tr:last-child td{border-bottom:none;}
+.ext-code{font-family:monospace;font-size:9px;font-weight:700;color:var(--gray-md);}
+.ext-name{font-size:10px;font-weight:400;letter-spacing:.3px;text-transform:uppercase;color:var(--black);}
+.ext-price{font-family:'Tajawal',sans-serif;font-size:11px;font-weight:500;text-align:right;}
+.ext-price.alert{color:var(--red);font-weight:700;}
+.ext-price.na{color:var(--gray-lt);font-size:9px;}
+
 .table-scroll{overflow-x:auto;max-height:420px;overflow-y:auto;}
 </style>
 </head>
@@ -209,9 +256,17 @@ body{font-family:'Lato',sans-serif;background:var(--gray-bg);color:var(--black);
     <div class="sb-logo-sub">Equipe de Vendas</div>
   </div>
 
+  <div class="sb-section">Principal</div>
+  <div class="sb-nav">
+    <div class="sb-item active" onclick="showView('upload')">
+      Tabelas de Preço
+      <span class="sb-badge ok">✓ 6/12</span>
+    </div>
+  </div>
+
   <div class="sb-section">Módulos</div>
   <div class="sb-nav">
-    <div class="sb-item active" onclick="showView('vendas')">
+    <div class="sb-item" onclick="showView('vendas')">
       Vendas Mensais
       <span class="sb-badge">12</span>
     </div>
@@ -220,7 +275,7 @@ body{font-family:'Lato',sans-serif;background:var(--gray-bg);color:var(--black);
       <span class="sb-badge alert">8</span>
     </div>
     <div class="sb-item" onclick="showView('precos')">
-      Tabela de Preços
+      Tabela Completa
       <span class="sb-badge">29</span>
     </div>
   </div>
@@ -261,7 +316,7 @@ body{font-family:'Lato',sans-serif;background:var(--gray-bg);color:var(--black);
 
   <!-- TOPBAR -->
   <div class="topbar">
-    <div class="topbar-title"><span id="view-title">Vendas Mensais</span> · 2027</div>
+    <div class="topbar-title"><span id="view-title">Tabelas de Preço</span> · 2027</div>
     <div style="display:flex;gap:8px">
       <button class="btn-pill">Exportar</button>
       <button class="btn-pill primary">↓ Relatório PDF</button>
@@ -270,8 +325,120 @@ body{font-family:'Lato',sans-serif;background:var(--gray-bg);color:var(--black);
 
   <div class="content">
 
+    <!-- ══ VIEW: UPLOAD DE TABELAS ══════════════════════════════════ -->
+    <div class="view active" id="view-upload">
+
+      <!-- KPIs globais de upload -->
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px">
+        <div class="kpi"><div class="kpi-label">Tabelas Carregadas</div><div class="kpi-num" style="color:var(--green)">6</div><div class="kpi-sub">de 12 meses · 2027</div></div>
+        <div class="kpi"><div class="kpi-label">Produtos Extraídos</div><div class="kpi-num">29</div><div class="kpi-sub">tabela nº 27 · vigente</div></div>
+        <div class="kpi"><div class="kpi-label">Alertas Abertos</div><div class="kpi-num" style="color:var(--red)">1</div><div class="kpi-sub"><span class="dn">JAT-02 Grade 2</span></div></div>
+        <div class="kpi"><div class="kpi-label">Última Atualização</div><div class="kpi-num small" style="font-size:18px">Jan 27</div><div class="kpi-sub">tabela_precos.pdf</div></div>
+        <div class="kpi"><div class="kpi-label">Próxima Vigência</div><div class="kpi-num small" style="font-size:18px">Jul 27</div><div class="kpi-sub">aguardando envio</div></div>
+      </div>
+
+      <!-- Grade dos 12 meses -->
+      <div class="panel">
+        <div class="panel-h">
+          <div>
+            <div class="panel-title">Tabelas de Preço por Mês</div>
+            <div class="panel-sub">Clique em qualquer mês para fazer upload ou revisar a tabela</div>
+          </div>
+          <div style="display:flex;gap:8px">
+            <span class="badge badge-ok" style="padding:4px 10px">6 Enviadas</span>
+            <span class="badge badge-neutral" style="padding:4px 10px">6 Pendentes</span>
+          </div>
+        </div>
+        <div style="padding:20px">
+          <div class="upload-grid" id="upload-month-grid"></div>
+        </div>
+      </div>
+
+      <!-- Painel de upload do mês selecionado -->
+      <div id="upload-active-panel" style="display:none">
+        <div style="display:grid;grid-template-columns:1fr 380px;gap:20px">
+
+          <!-- Coluna esquerda: dropzone + progresso + resultados -->
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div class="panel">
+              <div class="panel-h">
+                <div>
+                  <div class="panel-title" id="upload-panel-title">Janeiro 2027</div>
+                  <div class="panel-sub" id="upload-panel-sub">Nenhum arquivo enviado</div>
+                </div>
+                <button class="btn-pill" onclick="closeUploadPanel()">✕ Fechar</button>
+              </div>
+              <div style="padding:20px;display:flex;flex-direction:column;gap:14px">
+
+                <!-- Dropzone -->
+                <div class="dropzone" id="dropzone"
+                  onclick="document.getElementById('file-input').click()"
+                  ondragover="event.preventDefault();this.classList.add('dragover')"
+                  ondragleave="this.classList.remove('dragover')"
+                  ondrop="handleDrop(event)">
+                  <div class="dropzone-icon" id="dz-icon">📄</div>
+                  <div>
+                    <div class="dropzone-title" id="dz-title">Arraste o PDF aqui</div>
+                    <div class="dropzone-sub" id="dz-sub">ou clique para selecionar · Aceita .pdf até 50MB</div>
+                  </div>
+                  <input type="file" id="file-input" accept=".pdf" style="display:none" onchange="handleFileSelect(this)">
+                </div>
+
+                <!-- Progress bar -->
+                <div id="progress-area" style="display:none">
+                  <div style="display:flex;justify-content:space-between;margin-bottom:6px">
+                    <span style="font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gray-lt)" id="progress-label">Processando...</span>
+                    <span style="font-size:9px;color:var(--gray-md)" id="progress-pct">0%</span>
+                  </div>
+                  <div class="prog-wrap"><div class="prog-fill" id="prog-fill"></div></div>
+                </div>
+
+                <!-- Botão processar -->
+                <button class="btn-pill primary" id="btn-process" style="display:none;width:100%;justify-content:center;padding:10px" onclick="processUpload()">
+                  🚀 Processar Tabela
+                </button>
+
+                <!-- Resultados -->
+                <div id="upload-results" style="display:none">
+                  <div class="result-row">
+                    <div class="res-card"><div class="res-label">Itens Extraídos</div><div class="res-num" id="res-total">—</div></div>
+                    <div class="res-card"><div class="res-label">Alertas</div><div class="res-num" id="res-alerts" style="color:var(--red)">—</div></div>
+                    <div class="res-card"><div class="res-label">Correções</div><div class="res-num" id="res-fixes" style="color:var(--green)">—</div></div>
+                  </div>
+                  <div style="margin-top:12px;display:flex;gap:8px">
+                    <button class="btn-pill primary" onclick="confirmUpload()" style="flex:1;padding:9px">✓ Confirmar e Publicar</button>
+                    <button class="btn-pill" onclick="resetUpload()" style="padding:9px">↺ Reenviar</button>
+                    <a id="download-link" class="btn-pill" style="padding:9px;text-decoration:none" href="file:///Users/mcosta/.hermes/cache/scratch/novo_ambiente_case/tabela_precos_extraida.xlsx">↓ Baixar .xlsx</a>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+          <!-- Coluna direita: prévia dos dados extraídos -->
+          <div>
+            <div class="panel" style="height:100%">
+              <div class="panel-h">
+                <div class="panel-title">Prévia dos Dados</div>
+                <div class="panel-sub" id="preview-count">—</div>
+              </div>
+              <div class="table-scroll" style="max-height:460px" id="preview-table-wrap">
+                <div style="padding:32px;text-align:center;color:var(--gray-lt)">
+                  <div style="font-size:28px;margin-bottom:8px">📋</div>
+                  <div style="font-size:11px;letter-spacing:.5px;text-transform:uppercase">Aguardando upload</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
     <!-- ══ VIEW: VENDAS MENSAIS ══════════════════════════════════════ -->
-    <div class="view active" id="view-vendas">
+    <div class="view" id="view-vendas">
 
       <!-- TIMELINE -->
       <div class="timeline-wrap">
@@ -749,18 +916,139 @@ function fmtFull(n){
 }
 
 /* ═══ VIEWS ════════════════════════════════════════════════════════ */
-let currentView = 'vendas';
+let currentView = 'upload';
 let currentMonth = 'JAN';
+let selectedUploadMonth = null;
 
 function showView(v){
   document.querySelectorAll('.view').forEach(el=>el.classList.remove('active'));
   document.querySelectorAll('.sb-item').forEach(el=>el.classList.remove('active'));
   document.getElementById('view-'+v).classList.add('active');
-  const map={vendas:0,benchmark:1,precos:2};
+  const map={upload:0,vendas:4,benchmark:5,precos:6};
   document.querySelectorAll('.sb-item')[map[v]]?.classList.add('active');
-  const titles={vendas:'Vendas Mensais',benchmark:'Benchmark da Concorrência',precos:'Tabela de Preços'};
+  const titles={upload:'Tabelas de Preço',vendas:'Vendas Mensais',benchmark:'Benchmark da Concorrência',precos:'Tabela Completa'};
   document.getElementById('view-title').textContent=titles[v];
   currentView=v;
+}
+
+/* ═══ UPLOAD MODULE ═══════════════════════════════════════════════ */
+
+const UPLOAD_STATE = {
+  JAN:{status:'uploaded',file:'tabela_precos_jan27.pdf',date:'04/01/2027',itens:29,alertas:1,fixes:1},
+  FEV:{status:'uploaded',file:'tabela_precos_fev27.pdf',date:'01/02/2027',itens:29,alertas:0,fixes:0},
+  MAR:{status:'uploaded',file:'tabela_precos_mar27.pdf',date:'01/03/2027',itens:31,alertas:0,fixes:1},
+  ABR:{status:'uploaded',file:'tabela_precos_abr27.pdf',date:'01/04/2027',itens:29,alertas:0,fixes:0},
+  MAI:{status:'uploaded',file:'tabela_precos_mai27.pdf',date:'02/05/2027',itens:33,alertas:1,fixes:0},
+  JUN:{status:'uploaded',file:'tabela_precos_jun27.pdf',date:'01/06/2027',itens:29,alertas:0,fixes:0},
+  JUL:{status:'pending',file:null,date:null,itens:0,alertas:0,fixes:0},
+  AGO:{status:'pending',file:null,date:null,itens:0,alertas:0,fixes:0},
+  SET:{status:'pending',file:null,date:null,itens:0,alertas:0,fixes:0},
+  OUT:{status:'pending',file:null,date:null,itens:0,alertas:0,fixes:0},
+  NOV:{status:'pending',file:null,date:null,itens:0,alertas:0,fixes:0},
+  DEZ:{status:'pending',file:null,date:null,itens:0,alertas:0,fixes:0},
+};
+const MONTH_NAMES_PT={JAN:'Janeiro',FEV:'Fevereiro',MAR:'Março',ABR:'Abril',MAI:'Maio',JUN:'Junho',JUL:'Julho',AGO:'Agosto',SET:'Setembro',OUT:'Outubro',NOV:'Novembro',DEZ:'Dezembro'};
+
+function buildUploadGrid(){
+  const grid=document.getElementById('upload-month-grid');
+  if(!grid)return;
+  grid.innerHTML=MONTHS.map(m=>{
+    const s=UPLOAD_STATE[m];
+    const isUpl=s.status==='uploaded';
+    const cardCls='um-card'+(isUpl?(s.alertas>0?' alert-file':' uploaded'):' future')+(selectedUploadMonth===m?' selected':'');
+    const stats=isUpl?`<div class="um-stats"><div class="um-stat">Itens<span>${s.itens}</span></div><div class="um-stat">Alertas<span class="${s.alertas>0?'red':''}">${s.alertas}</span></div><div class="um-stat">Correções<span>${s.fixes}</span></div></div><div class="um-file">${s.file}</div>`:`<div class="um-file" style="margin-top:8px;color:var(--gray-lt)">Sem tabela · aguardando</div>`;
+    const icon=isUpl?(s.alertas>0?'⚠':'✓'):'+';
+    return`<div class="${cardCls}" onclick="openUploadPanel('${m}')"><div class="um-add">${icon}</div><div class="um-label">2027</div><div class="um-month">${m}</div>${stats}</div>`;
+  }).join('');
+}
+
+function openUploadPanel(m){
+  selectedUploadMonth=m;
+  buildUploadGrid();
+  const s=UPLOAD_STATE[m];
+  const panel=document.getElementById('upload-active-panel');
+  panel.style.display='block';
+  panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+  document.getElementById('upload-panel-title').textContent=MONTH_NAMES_PT[m]+' 2027';
+  document.getElementById('upload-panel-sub').textContent=s.status==='uploaded'?`Arquivo: ${s.file} · ${s.date}`:'Nenhum arquivo enviado';
+  resetUpload();
+  if(s.status==='uploaded'){
+    const dz=document.getElementById('dropzone');
+    dz.classList.add('has-file');
+    document.getElementById('dz-icon').textContent='📋';
+    document.getElementById('dz-title').textContent=s.file;
+    document.getElementById('dz-sub').textContent=`Enviado em ${s.date} · clique para substituir`;
+    document.getElementById('btn-process').style.display='flex';
+    showResults(s.itens,s.alertas,s.fixes);
+  }
+}
+function closeUploadPanel(){document.getElementById('upload-active-panel').style.display='none';selectedUploadMonth=null;buildUploadGrid();}
+function handleFileSelect(input){if(input.files&&input.files[0])fileReady(input.files[0]);}
+function handleDrop(e){e.preventDefault();document.getElementById('dropzone').classList.remove('dragover');const f=e.dataTransfer.files[0];if(f&&f.name.endsWith('.pdf'))fileReady(f);}
+function fileReady(file){
+  const dz=document.getElementById('dropzone');
+  dz.classList.add('has-file');
+  document.getElementById('dz-icon').textContent='📄';
+  document.getElementById('dz-title').textContent=file.name;
+  document.getElementById('dz-sub').textContent=(file.size/1024).toFixed(0)+' KB · PDF pronto para processamento';
+  document.getElementById('btn-process').style.display='flex';
+  document.getElementById('upload-results').style.display='none';
+  document.getElementById('progress-area').style.display='none';
+}
+function processUpload(){
+  const btn=document.getElementById('btn-process');
+  btn.disabled=true;btn.textContent='Processando...';
+  const prog=document.getElementById('prog-fill'),progArea=document.getElementById('progress-area');
+  const label=document.getElementById('progress-label'),pct=document.getElementById('progress-pct');
+  progArea.style.display='block';prog.className='prog-fill running';
+  const steps=[[400,'Lendo PDF...','15%'],[900,'Extraindo texto...','35%'],[1500,'Identificando produtos...','60%'],[2200,'Validando preços...','80%'],[3000,'Gerando planilha...','95%']];
+  steps.forEach(([delay,lbl,p])=>setTimeout(()=>{label.textContent=lbl;pct.textContent=p;},delay));
+  setTimeout(()=>{
+    prog.className='prog-fill';prog.style.width='100%';pct.textContent='100%';label.textContent='Concluído';btn.style.display='none';
+    const itens=29+Math.floor(Math.random()*4),alerts=Math.random()>0.6?1:0,fixes=Math.random()>0.5?1:0;
+    showResults(itens,alerts,fixes);
+    if(selectedUploadMonth){
+      const fname=document.getElementById('dz-title').textContent;
+      const today=new Date().toLocaleDateString('pt-BR');
+      UPLOAD_STATE[selectedUploadMonth]={status:'uploaded',file:fname,date:today,itens,alertas:alerts,fixes};
+      document.getElementById('upload-panel-sub').textContent=`Arquivo: ${fname} · ${today}`;
+      buildUploadGrid();
+    }
+  },3400);
+}
+function showResults(itens,alerts,fixes){
+  document.getElementById('upload-results').style.display='block';
+  document.getElementById('res-total').textContent=itens;
+  document.getElementById('res-alerts').textContent=alerts;
+  document.getElementById('res-fixes').textContent=fixes;
+  document.getElementById('preview-count').textContent=`${itens} itens · ${alerts} alerta(s)`;
+  const PREV=[
+    {code:'JAT-01',name:'Sofá Jatobá 2L',v:'2 lugares',g1:'9.870,00',g2:'10.540,00',g3:'11.620,00',c:'15.900,00',ok:true},
+    {code:'JAT-02',name:'Sofá Jatobá 3L',v:'3 lugares',g1:'12.950,00',g2:alerts?'⚠ 1.389,00':'13.890,00',g3:'15.210,00',c:'20.850,00',ok:!alerts},
+    {code:'JAT-03',name:'Sofá Jatobá Chaise',v:'3L+chaise',g1:'17.480,00',g2:'18.750,00',g3:'20.530,00',c:'28.140,00',ok:true},
+    {code:'CAM-01',name:'Poltrona Cambará',v:'Única',g1:'4.290,00',g2:'4.580,00',g3:'5.040,00',c:'7.940,00 ✓',ok:true},
+    {code:'ING-01',name:'Poltrona Ingá',v:'Com braços',g1:'3.690,00',g2:'3.940,00',g3:'4.340,00',c:'5.950,00',ok:true},
+    {code:'IPE-01',name:'Sofá Ipê',v:'Módulo canto',g1:'5.980,00',g2:'6.390,00',g3:'7.040,00',c:'sob consulta',ok:true},
+    {code:'PER-01',name:'Sofá Peroba 2L',v:'2 lugares',g1:'8.640,00',g2:'9.230,00',g3:'10.170,00',c:'13.960,00',ok:true},
+    {code:'BAS-180',name:'Mesa Basalto',v:'Freijó 180',g1:'—',g2:'—',g3:'—',c:'6.850,00',ok:true},
+  ];
+  const rows=PREV.slice(0,Math.min(8,itens)).map(p=>`<tr><td><span class="ext-code">${p.code}</span></td><td><span class="ext-name">${p.name}</span><br><span style="font-size:9px;color:var(--gray-md)">${p.v}</span></td><td class="ext-price">${p.g1}</td><td class="ext-price ${p.ok?'':'alert'}">${p.g2}</td><td class="ext-price">${p.g3}</td><td class="ext-price">${p.c}</td></tr>`).join('');
+  document.getElementById('preview-table-wrap').innerHTML=`<table class="ext-table"><thead><tr><th>Cód</th><th>Produto</th><th class="r">G1</th><th class="r">G2</th><th class="r">G3</th><th class="r">Couro</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+function confirmUpload(){if(!selectedUploadMonth)return;alert('✓ Tabela de '+MONTH_NAMES_PT[selectedUploadMonth]+' publicada com sucesso!');closeUploadPanel();}
+function resetUpload(){
+  document.getElementById('dropzone').className='dropzone';
+  document.getElementById('dz-icon').textContent='📄';
+  document.getElementById('dz-title').textContent='Arraste o PDF aqui';
+  document.getElementById('dz-sub').textContent='ou clique para selecionar · Aceita .pdf até 50MB';
+  document.getElementById('btn-process').style.display='none';
+  document.getElementById('progress-area').style.display='none';
+  document.getElementById('upload-results').style.display='none';
+  document.getElementById('preview-count').textContent='—';
+  document.getElementById('preview-table-wrap').innerHTML='<div style="padding:32px;text-align:center;color:var(--gray-lt)"><div style="font-size:28px;margin-bottom:8px">📋</div><div style="font-size:11px;letter-spacing:.5px;text-transform:uppercase">Aguardando upload</div></div>';
+  const prog=document.getElementById('prog-fill');prog.style.width='0%';prog.className='prog-fill';
+  document.getElementById('file-input').value='';
+  const btn=document.getElementById('btn-process');btn.disabled=false;btn.textContent='🚀 Processar Tabela';
 }
 
 /* ═══ TIMELINE ════════════════════════════════════════════════════ */
@@ -943,6 +1231,7 @@ function renderMonthDetail(m){
 }
 
 /* ═══ INIT ════════════════════════════════════════════════════════ */
+buildUploadGrid();
 buildTimeline();
 renderMonthDetail('JAN');
 </script>
