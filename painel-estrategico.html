@@ -225,13 +225,13 @@ body{font-family:'Lato',sans-serif;background:var(--gray-bg);color:var(--black);
       Histórico
       <span class="sb-badge">Jan</span>
     </div>
-    <div class="sb-item" onclick="sv('benchmark')">
-      Benchmark
-      <span class="sb-badge alert">8</span>
-    </div>
     <div class="sb-item" onclick="sv('precos')">
       Tabela Completa
       <span class="sb-badge">29</span>
+    </div>
+    <div class="sb-item" onclick="sv('benchmark')">
+      Benchmark
+      <span class="sb-badge alert">8</span>
     </div>
   </div>
 
@@ -629,7 +629,7 @@ function sv(v){
   document.querySelectorAll('.view').forEach(el => el.classList.remove('active'));
   document.querySelectorAll('.sb-item').forEach(el => el.classList.remove('active'));
   document.getElementById('view-'+v).classList.add('active');
-  const idx = {upload:0,historico:4,benchmark:5,precos:6};
+  const idx = {upload:0,historico:4,precos:5,benchmark:6};
   document.querySelectorAll('.sb-item')[idx[v]]?.classList.add('active');
   document.getElementById('vtitle').textContent = viewTitles[v] || v;
   if(v === 'historico') buildTimeline();
@@ -745,37 +745,76 @@ function runProcess(){
   }, 3300);
 }
 
+/* ═══ TABELA REAL — 29 itens extraídos do tabela_precos.pdf ══════ */
+// Estofados: code, name, var, g1, g2, g3, g4, couro, flags
+const TABELA_REAL = [
+  // ── Estofados ──────────────────────────────────────────
+  {code:'JAT-01',name:'Sofá Jatobá',     var:'2 lugares',         g1:'9.870,00',  g2:'10.540,00', g3:'11.620,00', couro:'15.900,00', badge:'<span style="font-size:8px;font-weight:700;padding:2px 6px;background:#EBF5EE;color:#1A6640">OK</span>'},
+  {code:'JAT-02',name:'Sofá Jatobá',     var:'3 lugares',         g1:'12.950,00', g2:'⚠ 1.389,00',g3:'15.210,00', couro:'20.850,00', alert:true, badge:'<span style="font-size:8px;font-weight:700;padding:2px 6px;background:#FDF0F0;color:#A21012;border:1px solid #F0C0C0">Revisar</span>'},
+  {code:'JAT-03',name:'Sofá Jatobá',     var:'3L + chaise',       g1:'17.480,00', g2:'18.750,00', g3:'20.530,00', couro:'28.140,00', badge:'<span style="font-size:8px;font-weight:700;padding:2px 6px;background:#EBF5EE;color:#1A6640">OK</span>'},
+  {code:'CAM-01',name:'Poltrona Cambará',var:'Única · enc. alto',  g1:'4.290,00',  g2:'4.580,00',  g3:'5.040,00',  couro:'7.940,00 ✓', fixed:true, badge:'<span style="font-size:8px;font-weight:700;padding:2px 6px;background:#EBF5F3;color:#0E5C3A;border:1px solid #B0D8C8">Corrigido</span>'},
+  {code:'ING-01',name:'Poltrona Ingá',   var:'Com braços',         g1:'3.690,00',  g2:'3.940,00',  g3:'4.340,00',  couro:'5.950,00',  badge:'<span style="font-size:8px;font-weight:700;padding:2px 6px;background:#EBF5EE;color:#1A6640">OK</span>'},
+  {code:'ING-02',name:'Poltrona Ingá',   var:'Sem braços',         g1:'3.150,00',  g2:'3.360,00',  g3:'3.700,00',  couro:'5.080,00',  badge:'<span style="font-size:8px;font-weight:700;padding:2px 6px;background:#EBF5EE;color:#1A6640">OK</span>'},
+  {code:'ARO-01',name:'Chaise Aroeira',  var:'Única',              g1:'6.120,00',  g2:'6.540,00',  g3:'7.200,00',  couro:'9.880,00',  badge:'<span style="font-size:8px;font-weight:700;padding:2px 6px;background:#EBF5EE;color:#1A6640">OK</span>'},
+  {code:'IPE-01',name:'Sofá Ipê',        var:'Módulo canto',       g1:'5.980,00',  g2:'6.390,00',  g3:'7.040,00',  couro:'sob consulta', consult:true, badge:'<span style="font-size:8px;font-weight:700;padding:2px 6px;background:#EBF0F8;color:#1A3C6E">Consultar</span>'},
+  {code:'IPE-02',name:'Sofá Ipê',        var:'Módulo central',     g1:'4.870,00',  g2:'5.200,00',  g3:'5.730,00',  couro:'7.860,00',  badge:'<span style="font-size:8px;font-weight:700;padding:2px 6px;background:#EBF5EE;color:#1A6640">OK</span>'},
+  {code:'IPE-03',name:'Sofá Ipê',        var:'Módulo chaise',      g1:'6.640,00',  g2:'7.090,00',  g3:'7.810,00',  couro:'10.720,00', badge:'<span style="font-size:8px;font-weight:700;padding:2px 6px;background:#EBF5EE;color:#1A6640">OK</span>'},
+  {code:'IPE-04',name:'Sofá Ipê',        var:'Pufe do módulo',     g1:'2.380,00',  g2:'2.540,00',  g3:'2.800,00',  couro:'3.840,00',  badge:'<span style="font-size:8px;font-weight:700;padding:2px 6px;background:#EBF5EE;color:#1A6640">OK</span>'},
+  {code:'PER-01',name:'Sofá Peroba',     var:'2 lugares',          g1:'8.640,00',  g2:'9.230,00',  g3:'10.170,00', couro:'13.960,00', badge:'<span style="font-size:8px;font-weight:700;padding:2px 6px;background:#EBF5EE;color:#1A6640">OK</span>'},
+  {code:'PER-02',name:'Sofá Peroba',     var:'3 lugares',          g1:'10.980,00', g2:'11.730,00', g3:'12.920,00', couro:'17.730,00', badge:'<span style="font-size:8px;font-weight:700;padding:2px 6px;background:#FDF8EC;color:#7A6020">Monitorar</span>'},
+  {code:'SEI-01',name:'Pufe Seixo',      var:'Redondo Ø 50',       g1:'1.240,00',  g2:'1.320,00',  g3:'1.460,00',  couro:'2.010,00',  badge:'<span style="font-size:8px;font-weight:700;padding:2px 6px;background:#EBF5EE;color:#1A6640">OK</span>'},
+  {code:'SEI-02',name:'Pufe Seixo',      var:'Redondo Ø 70',       g1:'1.690,00',  g2:'1.800,00',  g3:'1.990,00',  couro:'2.730,00',  badge:'<span style="font-size:8px;font-weight:700;padding:2px 6px;background:#EBF5EE;color:#1A6640">OK</span>'},
+  // ── Mesas, Cadeiras, Aparadores (g1=preço único, g2/g3=variação) ──
+  {code:'BAS-180',name:'Mesa Basalto',   var:'Freijó · 180×90×76',    g1:'6.850,00', g2:'',g3:'', couro:'', badge:'<span style="font-size:8px;font-weight:700;padding:2px 6px;background:#EBF5EE;color:#1A6640">OK</span>'},
+  {code:'BAS-180',name:'Mesa Basalto',   var:'Nogueira · 180×90×76',  g1:'7.320,00', g2:'',g3:'', couro:'', badge:''},
+  {code:'BAS-180',name:'Mesa Basalto',   var:'Laca off-white · 180cm', g1:'6.240,00', g2:'',g3:'', couro:'', badge:''},
+  {code:'BAS-220',name:'Mesa Basalto',   var:'Freijó · 220×100×76',   g1:'8.190,00', g2:'',g3:'', couro:'', badge:''},
+  {code:'BAS-220',name:'Mesa Basalto',   var:'Nogueira · 220×100×76', g1:'8.760,00', g2:'',g3:'', couro:'', badge:''},
+  {code:'BAS-220',name:'Mesa Basalto',   var:'Laca off-white · 220cm', g1:'7.450,00', g2:'',g3:'', couro:'', badge:''},
+  {code:'QUA-45', name:'Mesa Lat. Quartzo',var:'Mármore Branco · Ø45', g1:'2.480,00', g2:'',g3:'', couro:'', badge:''},
+  {code:'QUA-45', name:'Mesa Lat. Quartzo',var:'Mármore Marquina',     g1:'2.690,00', g2:'',g3:'', couro:'', badge:''},
+  {code:'QUA-45', name:'Mesa Lat. Quartzo',var:'Travertino',           g1:'2.350,00', g2:'',g3:'', couro:'', badge:'<span style="font-size:8px;font-weight:700;padding:2px 6px;background:#EBF0F8;color:#1A3C6E">Fora de linha</span>'},
+  {code:'SAL-01', name:'Cadeira Sálvia', var:'Freijó · Grade 1',       g1:'1.890,00', g2:'',g3:'', couro:'', badge:''},
+  {code:'SAL-01', name:'Cadeira Sálvia', var:'Freijó · Grade 2',       g1:'2.040,00', g2:'',g3:'', couro:'', badge:''},
+  {code:'SAL-01', name:'Cadeira Sálvia', var:'Freijó · Couro',         g1:'2.380,00', g2:'',g3:'', couro:'', badge:''},
+  {code:'ALE-65', name:'Banqueta Alecrim',var:'Freijó · balcão 65cm',  g1:'1.390,00', g2:'',g3:'', couro:'', badge:'<span style="font-size:8px;font-weight:700;padding:2px 6px;background:#FDF8EC;color:#7A6020">Promoção</span>'},
+  {code:'ARD-160',name:'Aparador Ardósia',var:'Freijó · 160×45×80',    g1:'5.980,00', g2:'',g3:'', couro:'', badge:''},
+];
+
 function showResult(itens, alerts, fixes, m){
   document.getElementById('result-area').style.display = 'block';
   document.getElementById('r-itens').textContent = itens;
   document.getElementById('r-alerts').textContent = alerts;
   document.getElementById('r-fixes').textContent = fixes;
   document.getElementById('preview-sub').textContent = `${itens} itens · ${alerts} alerta(s) · ${fixes} correção(ões)`;
-  // Prévia com dados reais
-  const rows = [
-    ['JAT-01','Sofá Jatobá 2L','2 lugares','9.870,00','10.540,00','11.620,00','15.900,00',true],
-    ['JAT-02','Sofá Jatobá 3L','3 lugares','12.950,00',alerts?'⚠ 1.389,00':'13.890,00','15.210,00','20.850,00',!alerts],
-    ['JAT-03','Sofá Jatobá Chaise','3L+chaise','17.480,00','18.750,00','20.530,00','28.140,00',true],
-    ['CAM-01','Poltrona Cambará','Única','4.290,00','4.580,00','5.040,00','7.940,00 ✓',true],
-    ['ING-01','Poltrona Ingá','Com braços','3.690,00','3.940,00','4.340,00','5.950,00',true],
-    ['IPE-01','Sofá Ipê','Módulo canto','5.980,00','6.390,00','7.040,00','sob consulta',true],
-    ['PER-01','Sofá Peroba 2L','2 lugares','8.640,00','9.230,00','10.170,00','13.960,00',true],
-    ['BAS-180','Mesa Basalto','Freijó 180','—','—','—','6.850,00',true],
-  ];
+
+  // Tabela completa real extraída do PDF
   document.getElementById('preview-wrap').innerHTML = `
     <table style="width:100%;border-collapse:collapse;font-size:10px">
-      <thead><tr>
-        ${['Cód','Produto','G1','G2','G3','Couro'].map(h=>`<th style="font-size:7px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--gray-lt);padding:6px 10px;text-align:${h.length<=4?'right':'left'};border-bottom:1px solid var(--border)">${h}</th>`).join('')}
-      </tr></thead>
+      <thead>
+        <tr style="position:sticky;top:0;background:#fff">
+          <th style="font-size:7px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--gray-lt);padding:7px 10px;text-align:left;border-bottom:1px solid var(--border)">Cód</th>
+          <th style="font-size:7px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--gray-lt);padding:7px 10px;text-align:left;border-bottom:1px solid var(--border)">Produto · Variação</th>
+          <th style="font-size:7px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--gray-lt);padding:7px 10px;text-align:right;border-bottom:1px solid var(--border)">G1</th>
+          <th style="font-size:7px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--gray-lt);padding:7px 10px;text-align:right;border-bottom:1px solid var(--border)">G2</th>
+          <th style="font-size:7px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--gray-lt);padding:7px 10px;text-align:right;border-bottom:1px solid var(--border)">G3</th>
+          <th style="font-size:7px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--gray-lt);padding:7px 10px;text-align:right;border-bottom:1px solid var(--border)">Couro</th>
+          <th style="font-size:7px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--gray-lt);padding:7px 10px;text-align:left;border-bottom:1px solid var(--border)"></th>
+        </tr>
+      </thead>
       <tbody>
-        ${rows.map(([code,name,v,g1,g2,g3,c,ok])=>`
-          <tr style="${!ok?'background:var(--red-bg)':''}">
-            <td style="padding:6px 10px;border-bottom:1px solid var(--border2)"><span style="font-family:monospace;font-size:9px;font-weight:700;color:var(--gray-md)">${code}</span></td>
-            <td style="padding:6px 10px;border-bottom:1px solid var(--border2)"><div style="font-size:10px;font-weight:400;text-transform:uppercase;letter-spacing:.3px">${name}</div><span style="font-size:9px;color:var(--gray-md)">${v}</span></td>
-            <td style="padding:6px 10px;border-bottom:1px solid var(--border2);text-align:right;font-family:'Tajawal',sans-serif;font-size:11px">${g1}</td>
-            <td style="padding:6px 10px;border-bottom:1px solid var(--border2);text-align:right;font-family:'Tajawal',sans-serif;font-size:11px;color:${!ok?'var(--red)':'inherit'};font-weight:${!ok?700:400}">${g2}</td>
-            <td style="padding:6px 10px;border-bottom:1px solid var(--border2);text-align:right;font-family:'Tajawal',sans-serif;font-size:11px">${g3}</td>
-            <td style="padding:6px 10px;border-bottom:1px solid var(--border2);text-align:right;font-family:'Tajawal',sans-serif;font-size:11px">${c}</td>
+        ${TABELA_REAL.map(r => `
+          <tr style="border-bottom:1px solid var(--border2);${r.alert?'background:var(--red-bg)':''}">
+            <td style="padding:6px 10px;font-family:monospace;font-size:9px;font-weight:700;color:var(--gray-md)">${r.code}</td>
+            <td style="padding:6px 10px">
+              <div style="font-size:10px;font-weight:400;text-transform:uppercase;letter-spacing:.3px;color:var(--black)">${r.name}</div>
+              <span style="font-size:9px;color:var(--gray-md)">${r.var}</span>
+            </td>
+            <td style="padding:6px 10px;text-align:right;font-family:'Tajawal',sans-serif;font-size:11px">${r.g1||'—'}</td>
+            <td style="padding:6px 10px;text-align:right;font-family:'Tajawal',sans-serif;font-size:11px;color:${r.alert?'var(--red)':'inherit'};font-weight:${r.alert?700:400}">${r.g2||'—'}</td>
+            <td style="padding:6px 10px;text-align:right;font-family:'Tajawal',sans-serif;font-size:11px">${r.g3||'—'}</td>
+            <td style="padding:6px 10px;text-align:right;font-family:'Tajawal',sans-serif;font-size:11px;color:${r.consult?'var(--blue)':r.fixed?'var(--green)':'inherit'}">${r.couro}</td>
+            <td style="padding:6px 10px">${r.badge||''}</td>
           </tr>`).join('')}
       </tbody>
     </table>`;
